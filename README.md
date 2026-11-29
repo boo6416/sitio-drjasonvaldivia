@@ -2,6 +2,22 @@
 
 Sitio del **Dr. Jason Alejandro Valdivia Nájar** — Cirujano General, Puerto Vallarta.
 
+## ⚠ Rediseño (rama `rediseno-2026-11`, 29-nov-2026)
+
+Desde el rediseño **casi todo el sitio es HTML estático**: sin React, sin Babel, sin `support.js`.
+Sólo `/citas/` (la agenda) y `/gracias/` siguen con el runtime viejo.
+
+| Qué | Cómo se genera |
+|---|---|
+| Portada (`/`, `/en/`) y las 16 páginas de procedimiento con animación 3D | `python herramientas/rediseno/publicar.py` — toma `herramientas/rediseno/prototipo/*.html` y conserva de `main` el título, la canónica, hreflang y JSON-LD |
+| El resto (seguros, costos, credenciales, preguntas, inguinal, umbilical, laparoscopia, VAC, anorrectal, aviso) | `python herramientas/rediseno/envolver.py` — mismo texto que en `main`, vestido con la barra, colores y pie nuevos |
+| Una página de procedimiento nueva o corregida | `cd herramientas/rediseno/armar && python armar.py hernia` (lee `pag_hernia.py` + `esc_hernia.js`), y luego `publicar.py` |
+
+Las animaciones importan Three.js 0.160.0 desde cdnjs: por eso `_headers` lo permite en `script-src`.
+Los guiones viejos que escriben páginas (`regenerar-pagina.mjs`, `nueva-pagina.mjs`, `generar-anorrectal*.mjs`)
+producen el diseño ANTERIOR: no los corra sobre estas páginas sin adaptarlos.
+`actualizar-resenas.mjs` revisa `index.html` y `en/index.html`. OJO: `publicar.py` reescribe la portada desde la maqueta; si cambia el conteo, cámbielo también en `prototipo/index.html` y `prototipo/en.html`.
+
 ## Cómo se publica
 
 Netlify sirve esta carpeta tal cual. Hasta el 2026-08-03 se desplegaba **arrastrando

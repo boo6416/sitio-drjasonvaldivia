@@ -30,44 +30,49 @@ if (!Number.isInteger(n) || n < 1 || n > 100000) {
   process.exit(1);
 }
 
-const RUTA = "index.html";
-const antes = readFileSync(RUTA, "utf8");
+/* Desde el rediseño (29-nov-2026) la portada en inglés vive en su propio archivo:
+ * antes los dos diccionarios estaban dentro de index.html. */
+const RUTAS = ["index.html", "en/index.html"];
 
 /* Se sustituye el NÚMERO pegado a la palabra, no la frase entera: así el
  * guion sobrevive a que alguien reescriba el texto alrededor. */
 const PATRON = /\b\d{1,5}(?=\s+(?:reseñas?|reviews?)\b)/g;
 
-const encontrados = antes.match(PATRON) ?? [];
-if (!encontrados.length) {
-  console.error("✗ No se encontró ningún conteo de reseñas en index.html.");
-  console.error("  Si el texto cambió de forma, actualice el patrón de este guion.");
-  process.exit(1);
-}
-
-const distintos = [...new Set(encontrados)];
-console.log(`${encontrados.length} menciones, con ${distintos.length} valor(es): ${distintos.join(", ")}`);
-if (distintos.length > 1) {
-  console.log("⚠ Había valores DISTINTOS entre sí: el sitio se contradecía solo.");
-}
-
-const despues = antes.replace(PATRON, String(n));
-if (despues === antes) {
-  console.log(`Ya decía ${n} en las ${encontrados.length} menciones. Nada que hacer.`);
-  process.exit(0);
-}
-
-for (const linea of despues.split("\n").entries()) {
-  const [i, txt] = linea;
-  if (/\b\d{1,5}\s+(?:reseñas?|reviews?)\b/.test(txt) && txt !== antes.split("\n")[i]) {
-    console.log(`  ${RUTA}:${i + 1}  ${txt.trim().slice(0, 110)}`);
+let total = 0, cambios = 0;
+const valores = new Set();
+const nuevos = {};
+for (const RUTA of RUTAS) {
+  const antes = readFileSync(RUTA, "utf8");
+  const encontrados = antes.match(PATRON) ?? [];
+  if (!encontrados.length) {
+    console.error(`✗ No se encontró ningún conteo de reseñas en ${RUTA}.`);
+    console.error("  Si el texto cambió de forma, actualice el patrón de este guion.");
+    process.exit(1);
+  }
+  total += encontrados.length;
+  encontrados.forEach((v) => valores.add(v));
+  const despues = antes.replace(PATRON, String(n));
+  if (despues !== antes) {
+    cambios++;
+    nuevos[RUTA] = despues;
+    despues.split("\n").forEach((txt, i) => {
+      if (/\b\d{1,5}\s+(?:reseñas?|reviews?)\b/.test(txt) && txt !== antes.split("\n")[i]) {
+        console.log(`  ${RUTA}:${i + 1}  ${txt.trim().slice(0, 110)}`);
+      }
+    });
   }
 }
 
-if (!aplicar) {
-  console.log(`\n(ensayo) ${encontrados.length} menciones pasarían a ${n}. Repita con --aplicar.`);
+console.log(`${total} menciones en ${RUTAS.length} archivos, con ${valores.size} valor(es): ${[...valores].join(", ")}`);
+if (valores.size > 1) console.log("⚠ Había valores DISTINTOS entre sí: el sitio se contradecía solo.");
+if (!cambios) {
+  console.log(`Ya decía ${n} en las ${total} menciones. Nada que hacer.`);
   process.exit(0);
 }
-
-writeFileSync(RUTA, despues);
-console.log(`\n✓ ${encontrados.length} menciones actualizadas a ${n}.`);
-console.log("  Ahora: node revisar-rutas.mjs");
+if (!aplicar) {
+  console.log(`\n(ensayo) las menciones pasarían a ${n}. Repita con --aplicar.`);
+  process.exit(0);
+}
+for (const [RUTA, txt] of Object.entries(nuevos)) writeFileSync(RUTA, txt);
+console.log(`\n✓ Menciones actualizadas a ${n}.`);
+console.log("  Ahora: node herramientas/revisar-rutas.mjs");

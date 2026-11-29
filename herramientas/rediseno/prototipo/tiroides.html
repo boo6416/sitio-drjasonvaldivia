@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Prototipo · Cirugía de tiroides</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<style>
+:root{
+  /* Colores tomados tal cual del sitio actual */
+  --navy:#0d2b3e; --navy-d:#091f2d; --navy-m:#123549; --azul:#4f7ea8; --celeste:#8ab4d6;
+  --crema:#faf7f2; --durazno:#fdf0ea; --tinta:#14293a; --gris:#5a6b78; --linea:#e6dfd4;
+  --wa:#25D366; --wa-d:#1da851;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--navy-d);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--navy)}
+main{overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.kicker{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;background:rgba(13,43,62,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(253,240,234,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--durazno)}
+.marca img{height:40px;width:auto}
+.marca b{display:block;font-family:var(--serif);font-weight:600;font-size:1.08rem;line-height:1.1}
+.marca small{display:block;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(253,240,234,.55)}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{color:rgba(253,240,234,.82);text-decoration:none;font-size:.92rem}
+.nav ul a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-wa{background:var(--wa);color:#06331a;padding:.82rem 1.4rem}
+.btn-wa:hover{background:#3ee07a}
+.btn-sm{padding:.55rem 1rem;font-size:.88rem}
+.btn-line{border:1.5px solid rgba(253,240,234,.4);color:var(--durazno);padding:.78rem 1.3rem}
+.btn-line:hover{border-color:var(--durazno)}
+@media (max-width:860px){.nav ul{display:none}.marca small{display:none}}
+
+/* ---------- PANELES QUE SE APILAN ---------- */
+.panel{position:sticky;top:0;min-height:100vh;min-height:100svh}
+.panel>.cara{position:relative;min-height:inherit;transform-origin:50% 60%;will-change:transform,opacity}
+.panel+.panel>.cara{border-radius:30px 30px 0 0;box-shadow:0 -24px 60px rgba(9,31,45,.35)}
+.panel:last-child{position:relative}
+.sombra{position:absolute;inset:0;z-index:5;background:#05141e;opacity:0;pointer-events:none;border-radius:inherit}
+
+/* ---------- 1 · PORTADA ---------- */
+.hero .cara{position:relative;overflow:hidden;color:var(--durazno);
+  background:
+    radial-gradient(900px 600px at 85% 15%,rgba(79,126,168,.55),transparent 60%),
+    radial-gradient(700px 500px at 0% 100%,rgba(138,180,214,.18),transparent 60%),
+    linear-gradient(160deg,var(--navy-m) 0%,var(--navy) 45%,var(--navy-d) 100%);
+  display:flex;align-items:center;padding-block:120px 70px}
+.hero .marca-agua{position:absolute;right:-4%;bottom:-8%;height:92%;opacity:.06;pointer-events:none}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative}
+.hero .kicker{color:var(--celeste)}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.4rem);margin:0 0 14px;letter-spacing:-.01em}
+.hero .lema{font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,2.2vw,1.6rem);color:var(--celeste);margin-bottom:20px;max-width:24em}
+.hero .lista{font-size:1.08rem;color:rgba(253,240,234,.8);max-width:36em}
+.hero .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.estrellas{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:.92rem;color:rgba(253,240,234,.75)}
+.estrellas{flex-wrap:wrap;gap:6px 8px}.estrellas span{color:#f5c451;letter-spacing:2px;font-size:1.05rem}.estrellas i{font-style:normal;opacity:.5}
+.retrato{position:relative;justify-self:center;width:100%;max-width:400px}
+.retrato img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.retrato::before{content:"";position:absolute;inset:-14px;border:1px solid rgba(138,180,214,.35);border-radius:36px}
+.retrato .ficha{position:absolute;left:-26px;bottom:26px;background:rgba(253,240,234,.96);color:var(--navy);border-radius:16px;padding:12px 16px;box-shadow:0 14px 40px rgba(0,0,0,.3);font-size:.82rem;line-height:1.35}
+.retrato .ficha b{display:block;font-family:var(--serif);font-size:1.05rem}
+.bajar{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(253,240,234,.5)}
+@media (max-width:860px){
+  .hero .cara{padding-block:96px 64px}
+  .hero .grid{grid-template-columns:1fr;gap:40px}
+  .retrato{max-width:300px}
+  .retrato .ficha{left:-10px}
+}
+
+/* ---------- 2 · CIRUGÍAS ---------- */
+.cirugias .cara{background:var(--crema);padding-block:96px 90px}
+.cab{max-width:720px;margin-bottom:44px}
+.cab .kicker{color:var(--azul)}
+.cab h2{font-size:clamp(2rem,4vw,3.1rem);margin:12px 0 14px;color:var(--navy)}
+.cab p{color:var(--gris);font-size:1.05rem}
+.destacadas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dest{position:relative;display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--linea);border-radius:22px;padding:26px 24px 22px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.dest:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(13,43,62,.12)}
+.dest .num{font-family:var(--serif);font-size:.9rem;color:var(--azul)}
+.dest h3{font-size:1.45rem;color:var(--navy)}
+.dest p{color:var(--gris);font-size:.95rem;flex:1}
+.dest .precio{border-top:1px solid var(--linea);padding-top:12px;font-size:.88rem;color:var(--gris)}
+.dest .precio b{font-family:var(--serif);font-size:1.3rem;color:var(--navy)}.dest .precio span{display:block;font-size:.8rem;margin-top:2px}
+.todas-t{margin:48px 0 16px;font-family:var(--serif);font-size:1.35rem;color:var(--navy)}
+.todas{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;border-top:1px solid var(--linea)}
+.todas a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 2px;border-bottom:1px solid var(--linea);text-decoration:none;color:var(--tinta)}
+.todas a b{font-weight:600}
+.todas a span{display:block;font-size:.84rem;color:var(--gris)}
+.todas a i{font-style:normal;color:var(--azul);transition:transform .2s}
+.todas a:hover i{transform:translateX(4px)}
+@media (max-width:900px){.destacadas,.todas{grid-template-columns:1fr}}
+
+/* ---------- 3 · GALERÍA ---------- */
+.galeria .cara{background:var(--navy-d);color:var(--durazno);padding-block:92px 80px}
+.galeria .cab .kicker{color:var(--celeste)}
+.galeria .cab h2{color:var(--durazno)}
+.galeria .cab p{color:rgba(253,240,234,.65)}
+.carril{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(20px,calc((100vw - 1180px)/2 + 20px)) 18px;scrollbar-width:thin;scrollbar-color:rgba(253,240,234,.25) transparent}
+.carril figure{flex:none;width:min(300px,72vw);margin:0;scroll-snap-align:center}
+.carril img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px}
+.carril figcaption{font-size:.82rem;color:rgba(253,240,234,.6);margin-top:10px}
+.pista{font-size:.8rem;color:rgba(253,240,234,.45);margin-top:6px}
+
+/* ---------- 4 · RESEÑAS ---------- */
+.resenas .cara{background:var(--durazno);display:flex;align-items:center;padding-block:96px}
+.resenas .grid{display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center}
+.nota{text-align:center;background:#fff;border-radius:28px;padding:40px 48px;box-shadow:0 20px 50px rgba(13,43,62,.1)}
+.nota .g{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.nota .cifra{font-family:var(--serif);font-size:5.2rem;line-height:1;color:var(--navy);margin:10px 0 6px}
+.nota .es{color:#f5b301;font-size:1.6rem;letter-spacing:4px}
+.nota .cuantas{color:var(--gris);margin-top:6px}
+.resenas .kicker{color:var(--azul)}
+.resenas h2{font-size:clamp(2rem,4vw,3rem);color:var(--navy);margin:12px 0 16px}
+.resenas p{color:var(--gris);max-width:34em}
+.btn-navy{background:var(--navy);color:var(--durazno);padding:.85rem 1.4rem;margin-top:26px}
+.btn-navy:hover{background:var(--navy-m)}
+@media (max-width:860px){.resenas .grid{grid-template-columns:1fr;gap:36px}.nota{padding:32px}}
+
+/* ---------- 5 · SOBRE MÍ ---------- */
+.sobre .cara{background:#fff;padding-block:96px}
+.sobre .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.sobre figure{margin:0;position:relative}
+.sobre figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 40%;border-radius:26px}
+.sobre figure img.logo-sello{position:absolute;right:-18px;bottom:-18px;width:92px;height:auto;aspect-ratio:auto;background:var(--durazno);border-radius:22px;padding:14px;box-shadow:0 12px 30px rgba(13,43,62,.18)}
+.sobre .kicker{color:var(--azul)}
+.sobre h2{font-size:clamp(2rem,4vw,3rem);color:var(--navy);margin:12px 0 18px}
+.sobre p{color:var(--gris);max-width:36em}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 24px;padding:0;list-style:none}
+.datos li{background:var(--crema);border-radius:16px;padding:14px 16px;font-size:.92rem;line-height:1.4}
+.datos li b{display:block;color:var(--navy)}
+.enlace{color:var(--azul);font-weight:600;text-decoration:none}
+@media (max-width:860px){.sobre .grid{grid-template-columns:1fr;gap:44px}.sobre figure{max-width:380px}}
+@media (max-width:480px){.datos{grid-template-columns:1fr}}
+
+/* ---------- 6 · COSTOS ---------- */
+.costos .cara{background:var(--crema);padding-block:96px}
+.tabla{background:#fff;border:1px solid var(--linea);border-radius:22px;overflow:hidden}
+.fila{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;padding:18px 24px;border-bottom:1px solid var(--linea)}
+.fila:last-child{border-bottom:0}.fila.cabeza{background:var(--navy);color:var(--durazno);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding-block:12px}
+.fila span{display:block;font-size:.84rem;color:var(--gris)}
+.fila b{font-weight:600}
+.fila .m{font-family:var(--serif);font-size:1.25rem;color:var(--navy);white-space:nowrap}
+.letra{font-size:.86rem;color:var(--gris);margin-top:16px;max-width:52em}
+
+/* ---------- 7 · CONTACTO ---------- */
+.contacto .cara{color:var(--durazno);padding-block:96px 40px;position:relative;overflow:hidden;
+  background:radial-gradient(800px 500px at 15% 0%,rgba(79,126,168,.5),transparent 60%),linear-gradient(170deg,var(--navy) 0%,var(--navy-d) 100%)}
+.contacto .cab .kicker{color:var(--celeste)}
+.contacto .cab h2{color:var(--durazno)}
+.contacto .cab p{color:rgba(253,240,234,.7)}
+.vias{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.via{background:rgba(253,240,234,.06);border:1px solid rgba(253,240,234,.12);border-radius:20px;padding:22px}
+.via .t{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--celeste)}
+.via .v{font-family:var(--serif);font-size:1.25rem;margin:8px 0 6px;line-height:1.3}
+.via p{font-size:.88rem;color:rgba(253,240,234,.65)}
+a.via{text-decoration:none}
+.via.wa{background:var(--wa);border-color:var(--wa);color:#06331a}
+.via.wa .t{color:#0b4d27}.via.wa p{color:#0b4d27}
+.pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:72px;padding-top:28px;border-top:1px solid rgba(253,240,234,.12);font-size:.8rem;color:rgba(253,240,234,.5)}
+.pie .marca img{height:52px}
+@media (max-width:960px){.vias{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.vias{grid-template-columns:1fr}}
+
+/* ---------- WhatsApp flotante ---------- */
+.flota{position:fixed;z-index:55;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .3s,opacity .3s}
+.flota svg{width:30px;height:30px}
+.flota.oculto{transform:scale(.6);opacity:0;pointer-events:none}
+
+/* ---------- Añadidos v3 ---------- */
+.nav-der{display:flex;align-items:center;gap:14px}
+.idioma{color:rgba(253,240,234,.85);text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.08em;border:1px solid rgba(253,240,234,.3);border-radius:999px;padding:.32rem .6rem}
+@media (max-width:860px){body.con-flota .nav-wa{display:none}}
+.cta-sec{margin-top:36px}
+.acciones-r{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
+.preguntas .cara{background:var(--durazno);padding-block:96px}
+.estrecho{max-width:860px}
+.faq{border-top:1px solid #ead9cf;margin-bottom:24px}
+.faq details{border-bottom:1px solid #ead9cf}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 2px;font-family:var(--serif);font-size:1.18rem;color:var(--navy)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--sans);color:var(--azul);font-size:1.4rem;line-height:1;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 2px 20px;color:var(--gris);max-width:44em}
+.pie{align-items:flex-start}
+.pie-marca{max-width:640px}
+.legal{margin-top:14px;font-size:.76rem;line-height:1.55;color:rgba(253,240,234,.5)}
+.legal mark{background:#f5c451;color:#091f2d;padding:0 4px;border-radius:3px}
+.pie-links{display:flex;flex-wrap:wrap;gap:10px 20px}
+.pie-links a{color:rgba(253,240,234,.7);text-decoration:none;font-size:.84rem}
+.pie-links a:hover{color:#fff}
+section[id]{scroll-margin-top:66px}
+
+/* ---------- Aparición de elementos ---------- */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.si{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.panel{position:relative}}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.030-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.490-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.030c0-5.21 4.24-9.45 9.46-9.45 2.53 0 4.9.99 6.69 2.78a9.4 9.4 0 0 1 2.77 6.69c0 5.21-4.24 9.45-9.44 9.45zm8.04-17.5A11.3 11.3 0 0 0 12.04.67C5.77.67.67 5.77.67 12.04c0 2 .52 3.96 1.52 5.68L.58 23.33l5.74-1.5a11.33 11.33 0 0 0 5.72 1.46h.01c6.26 0 11.36-5.1 11.36-11.37 0-3.04-1.18-5.89-3.33-8.04z"/></symbol>
+</svg>
+
+<style>
+/* ---------- Página de procedimiento ---------- */
+.migas{font-size:.8rem;color:rgba(253,240,234,.6);margin-bottom:18px}
+.migas a{color:rgba(253,240,234,.8);text-decoration:none}
+.hero .kicker{color:var(--celeste);display:block;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
+.chips li{background:rgba(253,240,234,.08);border:1px solid rgba(253,240,234,.16);border-radius:999px;padding:.4rem .85rem;font-size:.84rem;color:rgba(253,240,234,.88)}
+.esquema{justify-self:center;width:100%;max-width:440px;background:rgba(253,240,234,.05);border:1px solid rgba(138,180,214,.25);border-radius:28px;padding:22px}
+.esquema svg{display:block;width:100%;height:auto}
+.anim{padding:14px}
+.lienzo{position:relative;width:100%;aspect-ratio:1/1.08;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 50% 40%,rgba(253,240,234,.10),transparent 70%)}
+.lienzo canvas{display:block;width:100%;height:100%}
+.tag-a{position:absolute;transform:translate(-50%,-125%);background:#fdf0ea;color:#0d2b3e;font-size:.76rem;font-weight:600;padding:.25rem .6rem;border-radius:999px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tag-a.rojo{background:#e5484d;color:#fff}
+.anim figcaption{display:flex;gap:12px;align-items:flex-start;text-align:left;min-height:3.6em;margin-top:12px;font-size:.9rem;color:rgba(253,240,234,.85)}
+.anim figcaption b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--celeste);color:var(--navy);font-size:.8rem}
+.anim figcaption.alerta b{background:#e5484d;color:#fff}
+.esquema figcaption{font-size:.8rem;color:rgba(253,240,234,.6);margin-top:10px;text-align:center}
+
+.sintomas .cara{background:var(--crema);padding-block:96px}
+.lista-s{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0;padding:0;list-style:none}
+.lista-s li{background:#fff;border:1px solid var(--linea);border-radius:20px;padding:22px}
+.lista-s li b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--navy);margin-bottom:6px}
+.lista-s li span{color:var(--gris);font-size:.94rem}
+.aviso{margin-top:22px;background:var(--durazno);border-radius:16px;padding:16px 20px;color:var(--tinta);font-size:.95rem}
+
+.decision .cara{background:#fff;padding-block:96px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.col{border-radius:24px;padding:28px}
+.col h3{font-size:1.4rem;margin-bottom:14px}
+.col ul{margin:0;padding-left:1.1em;color:var(--gris)}
+.col li{margin-bottom:8px}
+.col.op{background:var(--navy);color:var(--durazno)}.col.op h3{color:var(--durazno)}.col.op ul{color:rgba(253,240,234,.85)}
+.col.vig{background:var(--crema);border:1px solid var(--linea)}.col.vig h3{color:var(--navy)}.col.vig ul{color:var(--tinta)}
+.nota-c{margin-top:22px;color:var(--gris);max-width:52em}
+
+.urgencia .cara{background:linear-gradient(160deg,#3a1f1c,#1d1012);color:var(--durazno);display:flex;align-items:center;padding-block:90px}
+.urgencia .kicker{color:#f2a48f}
+.urgencia h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:12px 0 18px}
+.urg-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.urg-lista{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.urg-lista li{background:rgba(253,240,234,.07);border-radius:14px;padding:12px 16px}
+.urg-tel{background:rgba(253,240,234,.06);border:1px solid rgba(242,164,143,.35);border-radius:24px;padding:28px;text-align:center}
+.urg-tel .v{font-family:var(--serif);font-size:2rem;margin:6px 0 14px}
+.urg-tel p{color:rgba(253,240,234,.7);font-size:.92rem}
+.btn-urg{background:#f2a48f;color:#2a1210;padding:.85rem 1.4rem;margin-top:16px}
+
+.cirugia .cara{background:var(--crema);padding-block:96px}
+.pasos{counter-reset:p;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0;padding:0;list-style:none}
+.pasos li{counter-increment:p;background:#fff;border:1px solid var(--linea);border-radius:20px;padding:24px 22px 22px;position:relative}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--durazno);font-family:var(--serif);font-weight:600;margin-bottom:12px}
+.pasos b{display:block;font-family:var(--serif);font-size:1.12rem;color:var(--navy);margin-bottom:6px}
+.pasos span{color:var(--gris);font-size:.93rem}
+.pasos li.clave{background:var(--navy);border-color:var(--navy)}
+.pasos li.clave b{color:var(--durazno)}.pasos li.clave span{color:rgba(253,240,234,.8)}
+.pasos li.clave::before{background:var(--celeste);color:var(--navy)}
+
+.recuperacion .cara{background:#fff;padding-block:96px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tres div{background:var(--crema);border-radius:20px;padding:24px}
+.tres h3{font-size:1.25rem;color:var(--navy);margin-bottom:8px}
+.tres p{color:var(--gris);font-size:.95rem}
+.riesgos{margin-top:22px;border:1px solid var(--linea);border-radius:18px;padding:0 22px}
+.riesgos summary{cursor:pointer;padding:18px 0;font-weight:600;color:var(--navy);list-style:none}
+.riesgos summary::-webkit-details-marker{display:none}
+.riesgos summary::after{content:" +";color:var(--azul)}
+.riesgos[open] summary::after{content:" −"}
+.riesgos p{color:var(--gris);padding-bottom:18px;font-size:.95rem}
+
+.costo .cara{background:var(--durazno);display:flex;align-items:center;padding-block:96px}
+.costo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.tarjeta-p{background:#fff;border-radius:28px;padding:34px;box-shadow:0 20px 50px rgba(13,43,62,.1)}
+.tarjeta-p .e{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.tarjeta-p .cifra{font-family:var(--serif);font-size:3.4rem;line-height:1.05;color:var(--navy);margin:8px 0 2px}
+.tarjeta-p .cifra small{font-size:1rem;color:var(--gris);font-family:var(--sans)}
+.tarjeta-p ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.tarjeta-p li{padding-left:24px;position:relative;font-size:.94rem}
+.tarjeta-p li::before{content:"✓";position:absolute;left:0;color:var(--azul);font-weight:700}
+.tarjeta-p li.fuera::before{content:"+";color:var(--gris)}
+.tarjeta-p li.no-inc{padding-left:0;margin-top:16px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);font-weight:600}
+.tarjeta-p li.no-inc::before{content:none}
+.costo h2{font-size:clamp(2rem,4vw,3rem);color:var(--navy);margin:12px 0 16px}
+.costo .kicker{color:var(--azul)}
+.costo p{color:var(--gris);max-width:34em;margin-bottom:12px}
+
+.cierre .cara{color:var(--durazno);padding-block:96px 40px;position:relative;overflow:hidden;background:radial-gradient(800px 500px at 15% 0%,rgba(79,126,168,.5),transparent 60%),linear-gradient(170deg,var(--navy) 0%,var(--navy-d) 100%)}
+.cierre-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:56px;align-items:center}
+.cierre-grid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:26px}
+.cierre h2{font-size:clamp(2rem,4vw,3rem);margin:12px 0 16px}
+.cierre .kicker{color:var(--celeste)}
+.cierre p{color:rgba(253,240,234,.75);max-width:34em}
+.cierre .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.datos-c{margin-top:26px;font-size:.92rem;color:rgba(253,240,234,.7);line-height:1.8}
+.datos-c b{color:var(--durazno);font-weight:600}
+
+@media (max-width:900px){
+  .lista-s,.pasos,.tres{grid-template-columns:1fr}
+  .dos,.urg-grid,.costo-grid,.cierre-grid{grid-template-columns:1fr}
+  .esquema{max-width:340px}
+  .cierre-grid img{max-width:320px}
+}
+</style>
+
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="marca" href="index.html">
+      <img src="img/logo-crema.webp" alt="Logotipo JV del Dr. Jason Valdivia">
+      <span><b>Dr. Jason Valdivia</b><small>Cirujano General · Puerto Vallarta</small></span>
+    </a>
+    <ul>
+      <li><a href="#sintomas">Síntomas</a></li>
+      <li><a href="#cirugia">La cirugía</a></li>
+      <li><a href="#recuperacion">Recuperación</a></li>
+      <li><a href="#costo">Costo</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+    </ul>
+    <div class="nav-der">
+      <a class="idioma" href="thyroid-surgery.html" lang="en" aria-label="English version">EN</a>
+      <a class="btn btn-wa btn-sm nav-wa" href="https://wa.me/523313470335?text=Hola%2C%20quiero%20informes%20de%20cirug%C3%ADa%20de%20tiroides" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- 1 · PORTADA -->
+<section class="panel hero" id="inicio">
+  <div class="cara"><div class="sombra"></div>
+    <img class="marca-agua" src="img/logo-crema.webp" alt="">
+    <div class="wrap grid">
+      <div>
+        <div class="migas rv"><a href="index.html">Inicio</a> / Cirugía de tiroides</div>
+        <span class="kicker rv">Tiroidectomía total o parcial</span>
+        <h1 class="rv d1">Cirugía de tiroides en Puerto Vallarta</h1>
+        <p class="lista rv d2">¿Le encontraron un nódulo, tiene bocio o le dijeron que su tiroides necesita cirugía? En la valoración reviso sus estudios, le digo si conviene operar o vigilar, y qué se retiraría.</p>
+        <div class="acciones rv d3">
+          <a class="btn btn-wa" href="https://wa.me/523313470335?text=Hola%2C%20quiero%20informes%20de%20cirug%C3%ADa%20de%20tiroides" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir cita por WhatsApp</a>
+          <a class="btn btn-line" href="tel:+523339718620">Llamar · 33 3971 8620</a>
+        </div>
+        <ul class="chips rv d3">
+          <li>Total o parcial</li>
+          <li>Anestesia general</li>
+          <li>Cicatriz en un pliegue del cuello</li>
+          <li>Casa al día siguiente</li>
+        </ul>
+      </div>
+      <figure class="esquema anim rv d2" id="anim">
+        <div class="lienzo"><canvas id="anim-c" aria-hidden="true"></canvas>
+          <span class="tag-a" data-k="tiroides">Tiroides</span>
+          <span class="tag-a" data-k="nervios">Nervios de la voz</span>
+          <span class="tag-a" data-k="calcio">Glándulas del calcio</span>
+          <span class="tag-a" data-k="herida">Herida en un pliegue</span>
+          <span class="tag-a" data-k="cuidan">Se cuidan</span>
+          <span class="tag-a" data-k="cicatriz">Cicatriz fina</span>
+        </div>
+        <figcaption><b id="anim-n">1</b><span id="anim-t">La tiroides tiene forma de mariposa y está en la parte baja del cuello, frente a la tráquea.</span></figcaption>
+      </figure>
+      <script type="module">
+import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js";
+/* Motor común de las animaciones: misma luz, mismos materiales y mismas piezas que los reels «cómo funciona» (voz-clon/serie). */
+const fig = document.getElementById("anim"), cv = document.getElementById("anim-c");
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const lerp = (a, b, t) => a + (b - a) * t;
+const tramo = (t, a, b, r = 0.4) => ss(a, a + r, t) * (1 - ss(b, b + r, t));
+const azar = (s = 23) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+const solido = (c, e = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, ...e });
+const plano = (c, e = {}) => new THREE.MeshBasicMaterial({ color: c, ...e });
+const vidrio = (c, op) => new THREE.MeshStandardMaterial({ color: c, transparent: true, opacity: op, roughness: 0.35, depthWrite: false, side: THREE.DoubleSide });
+
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, 0.1, 200);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd4dde2, 1.5));
+const sol = new THREE.DirectionalLight(0xffffff, 1.4); sol.position.set(3, 6, 10); scene.add(sol);
+
+const curva = (pts) => new THREE.CatmullRomCurve3(pts.map((p) => V(p[0], p[1], p[2] ?? 0)), false, "catmullrom", 0.5);
+function tubo(c, r, color, o = {}) {
+  const mat = o.mat ?? solido(color), a = new THREE.Mesh(new THREE.TubeGeometry(c, o.seg ?? 80, r, 16, false), mat);
+  const b = new THREE.Mesh(new THREE.TubeGeometry(c, o.seg ?? 80, r + (o.borde ?? 0.035), 16, false), plano(o.colorBorde ?? 0x3d2a2a, { side: THREE.BackSide }));
+  scene.add(a, b); for (const u of o.tapa ?? []) { const s = new THREE.Mesh(new THREE.SphereGeometry(r, 22, 16), mat); s.position.copy(c.getPoint(u)); scene.add(s); }
+  return { a, b, mat, pon(c2, r2) { a.geometry.dispose(); b.geometry.dispose(); a.geometry = new THREE.TubeGeometry(c2, o.seg ?? 80, r2, 16, false); b.geometry = new THREE.TubeGeometry(c2, o.seg ?? 80, r2 + (o.borde ?? 0.035), 16, false); } };
+}
+function bolitas(n, r, color, extra = {}) {
+  const m = new THREE.InstancedMesh(new THREE.SphereGeometry(r, 12, 8), new THREE.MeshStandardMaterial({ color, roughness: 0.4, ...extra }), n);
+  m.frustumCulled = false; scene.add(m); const mT = new THREE.Matrix4(), q = new THREE.Quaternion(), s = V(1, 1, 1);
+  for (let i = 0; i < n; i++) { s.setScalar(1e-4); mT.compose(V(0, 0), q, s); m.setMatrixAt(i, mT); }
+  return { m, pon(i, p, k = 1, kz = k) { s.set(Math.max(1e-4, k), Math.max(1e-4, k), Math.max(1e-4, kz)); mT.compose(p, q, s); m.setMatrixAt(i, mT); }, listo() { m.instanceMatrix.needsUpdate = true; } };
+}
+function dolor(color = 0xe5484d) {
+  const c = new THREE.Mesh(new THREE.CircleGeometry(0.2, 32), plano(color, { transparent: true, depthTest: false })); c.renderOrder = 10; scene.add(c);
+  const on = [0, 0.5].map(() => { const h = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.6, 48), plano(color, { transparent: true, opacity: 0, depthWrite: false, depthTest: false })); h.renderOrder = 9; scene.add(h); return h; });
+  return { pon(p, vis, t, k = 0.8) { c.position.copy(p); c.material.opacity = vis; c.scale.setScalar(k * (1 + 0.15 * Math.sin(t * 8)));
+    on.forEach((o, i) => { const f = ((t * 0.9 + i * 0.5) % 1 + 1) % 1; o.position.copy(p); o.scale.setScalar(k * (0.6 + f * 1.6)); o.material.opacity = vis * 0.6 * (1 - f); }); } };
+}
+function franja(X0, X1, fTop, fBot, N = 150) {
+  const s = new THREE.Shape();
+  for (let i = 0; i <= N; i++) { const x = lerp(X0, X1, i / N), y = fTop(x); i ? s.lineTo(x, y) : s.moveTo(x, y); }
+  for (let i = N; i >= 0; i--) { const x = lerp(X0, X1, i / N); s.lineTo(x, fBot(x)); }
+  return new THREE.ExtrudeGeometry(s, { depth: 3, bevelEnabled: false });
+}
+function capa(mat) { const m = new THREE.Mesh(new THREE.BufferGeometry(), mat); m.position.z = -3; scene.add(m); return m; }
+const pon = (m, g) => { m.geometry.dispose(); m.geometry = g; };
+
+const tags = {}; fig.querySelectorAll(".tag-a").forEach((el) => (tags[el.dataset.k] = el));
+const tmp = V(0, 0);
+function tag(k, mundo, vis) {
+  const el = tags[k]; vis = clamp(vis); el.style.opacity = vis.toFixed(2); if (vis <= 0.01) return;
+  tmp.copy(mundo).project(cam); el.style.left = ((tmp.x * 0.5 + 0.5) * 100).toFixed(2) + "%"; el.style.top = ((-tmp.y * 0.5 + 0.5) * 100).toFixed(2) + "%";
+}
+
+/* ======== escena propia de esta página: define VISTA, DUR, PASOS, ALERTA, QUIETO y escena(t) ======== */
+/* Tiroides: modelo cuello() del reel «cómo se opera la tiroides» (voz-clon/serie/mundos2.js). Cuello de frente; el lado derecho del paciente queda a la izquierda. */
+const VISTA = { d: 11.5, dMovil: 12.5, mx: 0, my: 0.4 };
+const DUR = 16, ALERTA = -1, QUIETO = 6;
+const PASOS = [[0, "La tiroides tiene forma de mariposa y está en la parte baja del cuello, frente a la tráquea."], [4, "Junto a ella pasan los nervios de la voz y cuatro glándulas muy pequeñas que controlan el calcio."], [8, "Por una herida en un pliegue del cuello se retira la mitad de la glándula, o toda, según el caso."], [12.2, "Los nervios y las glándulas del calcio se cuidan durante toda la operación. La cicatriz queda en el pliegue."]];
+const N = (() => {
+  const contorno = (geo, color, k = 1.05) => { const m = new THREE.Mesh(geo, plano(color, { side: THREE.BackSide })); m.scale.setScalar(k); return m; };
+  function forma(pm) { const pts = [...pm.map(([x, y]) => new THREE.Vector2(x, y)), ...pm.slice().reverse().filter(([x]) => x > 0.001).map(([x, y]) => new THREE.Vector2(-x, y))];
+    const s = new THREE.Shape(); s.moveTo(pts[0].x, pts[0].y); s.splineThru(pts.slice(1)); s.closePath(); return s; }
+  const extruye = (s, fondo, bisel) => new THREE.ExtrudeGeometry(s, { depth: fondo, bevelEnabled: true, bevelSize: bisel, bevelThickness: bisel, bevelSegments: 3, curveSegments: 28 });
+  const G = new THREE.Group(); scene.add(G);
+  const mat = new THREE.MeshStandardMaterial({ color: 0xf0c4a1, roughness: 0.6, transparent: true }), borde = plano(0x9a6a4a, { transparent: true });
+  const cuerpoS = forma([[0, 3.2], [2.1, 3.0], [2.3, 1.6], [2.45, 0.3], [2.85, -0.45], [3.7, -1.1], [5.3, -1.75], [7.0, -2.4], [7.8, -6], [7.8, -11], [0, -11]]);
+  const cuerpo = new THREE.Mesh(extruye(cuerpoS, 0.3, 0.1), mat); cuerpo.position.z = 0.9; cuerpo.renderOrder = 6; G.add(cuerpo);
+  const cuerpoB = new THREE.Mesh(extruye(cuerpoS, 0.05, 0.16), plano(0x9a6a4a)); cuerpoB.position.z = -2.4; G.add(cuerpoB);
+  const fondo = new THREE.Mesh(extruye(cuerpoS, 0.05, 0.02), plano(0xf6dccd)); fondo.position.z = -2.0; G.add(fondo);
+  const HS = 1.45, Hd = new THREE.Group(); Hd.scale.setScalar(HS); Hd.position.set(0, 2.05 - 3.42 * HS, -0.45); G.add(Hd);
+  const cabS = forma([[0, 9.4], [1.5, 9.1], [2.25, 7.8], [2.3, 6.3], [2.05, 5.0], [1.45, 4.0], [0.6, 3.5], [0, 3.42]]);
+  const cab = new THREE.Mesh(extruye(cabS, 0.4, 0.14), mat); cab.position.z = 1.15; cab.renderOrder = 7; Hd.add(cab);
+  const cabB = new THREE.Mesh(extruye(cabS, 0.05, 0.2), borde); cabB.position.z = 1.0; Hd.add(cabB);
+  const sombra = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.08), plano(0xc6957a, { transparent: true })); sombra.visible = false;
+  const boca = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.07), plano(0xa8604f, { transparent: true })); boca.position.set(0, 4.75, 1.72); Hd.add(boca);
+  const cara = [boca.material];
+  const YP = -1.15, plS = []; for (let i = 0; i <= 20; i++) { const x = lerp(-1.25, 1.25, i / 20); plS.push(V(x, YP + 0.12 * (x / 1.25) ** 2, 1.42)); }
+  const pliegue = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(plS), 40, 0.025, 6), plano(0xc99a7a, { transparent: true })); G.add(pliegue);
+  const Gi = new THREE.Group(); G.add(Gi);
+  const tb = (...a) => { const o = tubo(...a); scene.remove(o.a, o.b); Gi.add(o.a, o.b); return o; };
+  const traq = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 7, 28), solido(0xbfe3f2)); traq.position.set(0, -1.0, -0.1); Gi.add(traq);
+  Gi.add(contorno(new THREE.CylinderGeometry(0.55, 0.55, 7, 28), 0x3a6a80, 1.0).translateY(-1.0).translateZ(-0.2));
+  const anM = solido(0x9fcfe3); for (let y = 2.0; y > -4.4; y -= 0.36) { const a = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.06, 8, 32), anM); a.rotation.x = Math.PI / 2; a.position.set(0, y, -0.1); Gi.add(a); }
+  const larS = new THREE.Shape(); larS.moveTo(-1.0, 0.55); larS.lineTo(-0.2, 0.62); larS.lineTo(0, 0.38); larS.lineTo(0.2, 0.62); larS.lineTo(1.0, 0.55); larS.quadraticCurveTo(0.9, -0.3, 0.55, -0.65); larS.lineTo(-0.55, -0.65); larS.quadraticCurveTo(-0.9, -0.3, -1.0, 0.55);
+  const lar = new THREE.Mesh(extruye(larS, 0.35, 0.08), solido(0xd7ecf3)); lar.position.set(0, 2.15, 0.15); Gi.add(lar);
+  const larB = new THREE.Mesh(extruye(larS, 0.05, 0.14), plano(0x3a6a80)); larB.position.set(0, 2.15, 0.05); Gi.add(larB);
+  const cric = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.11, 10, 32), solido(0xd7ecf3)); cric.rotation.x = Math.PI / 2; cric.position.set(0, 1.4, -0.05); Gi.add(cric);
+  const carM = solido(0xc8423c);
+  for (const k of [-1, 1]) tb(curva([[k * 1.25, -4.5, -0.55], [k * 1.3, 0, -0.55], [k * 1.35, 3.5, -0.6]]), 0.14, 0, { mat: carM, colorBorde: 0x6a1d1a, borde: 0.03, seg: 30 });
+  const nervios = [-1, 1].map((k) => tb(curva([[k * 0.62, -4.5, 0.15], [k * 0.66, -1, 0.2], [k * 0.62, 1.5, 0.22], [k * 0.45, 2.3, 0.2]]), 0.055, 0, { mat: solido(0xf2d24b, { emissive: 0x6b5a00, emissiveIntensity: 0.25 }), colorBorde: 0x7a6410, borde: 0.02, seg: 40 }));
+  const T = new THREE.Group(); T.position.set(0, 0.75, 0); Gi.add(T);
+  const esf = new THREE.SphereGeometry(1, 36, 26);
+  const lob = [-1, 1].map((k) => { const g = new THREE.Group(); g.position.set(k * 0.98, 0.1, 0.55); g.rotation.z = -k * 0.16; T.add(g);
+    const m = new THREE.Mesh(esf, solido(0xb5473f, { roughness: 0.45 })); m.scale.set(0.56, 1.18, 0.42); const b = new THREE.Mesh(esf, plano(0x6a2a26, { side: THREE.BackSide })); b.scale.set(0.6, 1.22, 0.44); g.add(b, m); g.userData.m = m; return g; });
+  const tirM = solido(0xb5473f, { roughness: 0.45 });
+  const istmo = new THREE.Mesh(new THREE.CapsuleGeometry(0.3, 1.0, 8, 20), tirM); istmo.rotation.z = Math.PI / 2; istmo.position.set(0, -0.35, 0.78); istmo.scale.z = 0.7; T.add(istmo);
+  const istmoB = new THREE.Mesh(new THREE.CapsuleGeometry(0.34, 1.0, 8, 20), plano(0x6a2a26, { side: THREE.BackSide })); istmoB.rotation.z = Math.PI / 2; istmoB.position.copy(istmo.position); istmoB.scale.z = 0.7; T.add(istmoB);
+  const para = [[-1.48, 1.35], [1.48, 1.35], [-1.42, -0.15], [1.42, -0.15]].map(([x, y]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), solido(0xe0a83c, { emissive: 0x5a3a00, emissiveIntensity: 0.2 })); m.scale.set(1, 1.3, 0.8); m.position.set(x, y + 0.75, 0.25); m.material.depthTest = false; m.renderOrder = 9; Gi.add(m); return m; });
+  const hueso = solido(0xf1e6cf);
+  for (const k of [-1, 1]) tb(curva([[k * 0.55, -2.15, 0.7], [k * 1.8, -2.4, 0.75], [k * 3.2, -2.15, 0.7], [k * 4.6, -2.35, 0.6]]), 0.24, 0, { mat: hueso, colorBorde: 0x8a7a5a, borde: 0.03, seg: 30 });
+  const est = new THREE.Mesh(extruye(forma([[0, -2.15], [0.6, -2.2], [0.75, -2.75], [0.55, -4.35], [0, -4.45]]), 0.25, 0.06), hueso); est.position.z = 0.6; G.add(est);
+  const piel = (k) => { const op = lerp(0.08, 1, k); mat.opacity = op; mat.depthWrite = op > 0.97; borde.opacity = op; sombra.material.opacity = op; cara.forEach((m) => (m.opacity = op)); pliegue.material.opacity = 0.25 + 0.75 * op; };
+  return { piel, lob, istmo, istmoB, para, nervios, pliegue, YP };
+})();
+const YP = N.YP, LOB0 = N.lob.map((g) => g.position.clone());
+/* incisión en el pliegue y cicatriz fina */
+const pts = []; for (let i = 0; i <= 20; i++) { const x = lerp(-1.25, 1.25, i / 20); pts.push(V(x, YP + 0.12 * (x / 1.25) ** 2, 1.46)); }
+const CV = new THREE.CatmullRomCurve3(pts), SEG = 60, RAD = 6;
+const incGeo = new THREE.TubeGeometry(CV, SEG, 0.04, RAD, false), incM = plano(0xb3262d, { transparent: true }), inc = new THREE.Mesh(incGeo, incM); inc.renderOrder = 8; scene.add(inc);
+const cicM = plano(0xe8a3a0, { transparent: true }), cic = new THREE.Mesh(new THREE.TubeGeometry(CV, 40, 0.032, 6, false), cicM); cic.renderOrder = 8; scene.add(cic);
+/* halos verdes: «se cuidan» */
+const verde = 0x37c46e;
+const halosN = [-1, 1].map((k) => { const h = tubo(curva([[k * 0.62, -4.5, 0.15], [k * 0.66, -1, 0.2], [k * 0.62, 1.5, 0.22], [k * 0.45, 2.3, 0.2]]), 0.16, 0, { mat: vidrio(verde, 0), colorBorde: verde, borde: 0.01, seg: 40 }); h.b.visible = false; h.a.renderOrder = 9; return h; });
+const halosP = N.para.map((m) => { const r = new THREE.Mesh(new THREE.RingGeometry(0.28, 0.36, 32), plano(verde, { transparent: true, opacity: 0, depthTest: false, depthWrite: false })); r.renderOrder = 10; r.position.copy(m.position); r.position.z += 0.5; scene.add(r); return r; });
+
+function escena(t) {
+  /* 0–4 la tiroides · 4–8 nervios y glándulas del calcio · 8–12 herida y se retira un lóbulo · 12–16 piel cerrada, cicatriz fina; la glándula vuelve con la piel opaca */
+  const ver = ss(0.6, 1.6, t) * (1 - ss(12.0, 12.8, t));
+  N.piel(1 - ver);
+  const dr = ss(8.1, 9.0, t);
+  incGeo.setDrawRange(0, Math.floor(dr * SEG) * RAD * 6); incM.opacity = dr > 0 ? 1 - ss(11.9, 12.5, t) : 0; inc.visible = incM.opacity > 0.01;
+  const cv = ss(12.6, 13.2, t) * (1 - ss(15.3, 15.9, t)); cic.visible = cv > 0.01; cicM.opacity = cv;
+  const sale = ss(9.2, 10.4, t) * (1 - ss(13.4, 14.2, t)); /* regresa mientras la piel está opaca */
+  N.lob.forEach((g, k) => { const s = k === 0 ? sale : 0; g.scale.setScalar(Math.max(1e-4, 1 - s)); g.position.set(LOB0[k].x * (1 + 0.4 * s), LOB0[k].y + 1.6 * s, LOB0[k].z + 1.4 * s); g.visible = s < 0.995;
+    g.userData.m.material.emissive.setHex(0xff6a3a).multiplyScalar(k === 0 ? tramo(t, 8.6, 9.6, 0.2) * (0.5 + 0.2 * Math.sin(t * 14)) : 0); });
+  const sy = Math.max(1e-4, 1 - 0.5 * sale), px = 0.4 * sale;
+  for (const m of [N.istmo, N.istmoB]) { m.scale.y = sy; m.position.x = px; }
+  const gn = tramo(t, 4.2, 6.4, 0.3) * (0.7 + 0.3 * Math.sin(t * 9));
+  N.nervios.forEach((n) => { n.mat.emissive.setHex(0xffe14a); n.mat.emissiveIntensity = 0.25 + 1.3 * gn; });
+  const gp = tramo(t, 6.0, 7.9, 0.3) * (0.7 + 0.3 * Math.sin(t * 9));
+  N.para.forEach((m) => { m.material.emissive.setHex(0xffb020); m.material.emissiveIntensity = 0.2 + 1.8 * gp; m.scale.set(1 + 0.35 * gp, 1.3 * (1 + 0.35 * gp), 0.8); });
+  const cu = tramo(t, 9.6, 11.8, 0.4);
+  halosN.forEach((h) => { h.a.visible = cu > 0.01; h.mat.opacity = 0.35 * cu * (0.8 + 0.2 * Math.sin(t * 5)); });
+  halosP.forEach((r, i) => { const f = ((t * 0.9 + i * 0.25) % 1 + 1) % 1; r.material.opacity = 0.9 * cu; r.scale.setScalar((1 + 0.25 * f) * (0.4 + 0.6 * clamp(cu * 3))); });
+  tag("tiroides", V(-1.0, 2.2, 1.2), ss(1.6, 2.2, t) - ss(4.0, 4.4, t));
+  tag("nervios", V(-0.66, -1.4, 0.4), ss(4.3, 4.8, t) - ss(7.6, 8.0, t));
+  tag("calcio", V(1.5, 2.35, 0.6), ss(6.1, 6.6, t) - ss(7.8, 8.1, t));
+  tag("herida", V(0, YP + 0.45, 1.46), ss(8.3, 8.8, t) - ss(9.8, 10.2, t));
+  tag("cuidan", V(1.55, -0.6, 0.6), ss(10.0, 10.5, t) - ss(11.6, 12.0, t));
+  tag("cicatriz", V(0, YP + 0.25, 1.5), ss(13.0, 13.5, t) - ss(15.2, 15.6, t));
+}
+
+/* ======== fin de la escena ======== */
+
+const nEl = document.getElementById("anim-n"), tEl = document.getElementById("anim-t"); let pasoAct = -1;
+function dibuja(t) {
+  const giro = 0.06 * Math.sin(t * 0.45), d = cam.aspect < 0.95 ? VISTA.dMovil : VISTA.d;
+  cam.position.set(VISTA.mx + Math.sin(giro) * d, VISTA.my + 0.3, Math.cos(giro) * d); cam.lookAt(VISTA.mx, VISTA.my, 0); cam.updateMatrixWorld();
+  escena(t);
+  renderer.render(scene, cam);
+  let n = 0; while (n < PASOS.length - 1 && t >= PASOS[n + 1][0]) n++;
+  if (n !== pasoAct) { pasoAct = n; nEl.textContent = n + 1; tEl.textContent = PASOS[n][1]; tEl.parentElement.classList.toggle("alerta", n === ALERTA); }
+}
+function tam() { const r = cv.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+tam(); addEventListener("resize", tam);
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let visible = true; const t0 = performance.now();
+new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(fig);
+const fijo = /^#t=([\d.]+)$/.exec(location.hash);
+if (quieto) dibuja(QUIETO);
+else (function bucle(ahora) { if (visible) dibuja(fijo ? +fijo[1] : (Math.max(0, ahora - t0) / 1000) % DUR); requestAnimationFrame(bucle); })(t0);
+
+      </script>
+    </div>
+    <div class="bajar">Deslice ↓</div>
+  </div>
+</section>
+
+<!-- 2 · SÍNTOMAS -->
+<section class="panel sintomas" id="sintomas">
+  <div class="cara"><div class="sombra"></div>
+    <div class="wrap">
+      <div class="cab">
+        <div class="kicker rv">Síntomas</div>
+        <h2 class="rv d1">¿Cuándo se sospecha un problema de tiroides?</h2>
+        <p class="rv d2">Muchos se descubren en un estudio de rutina. Otros dan señales como estas:</p>
+      </div>
+      <ul class="lista-s">
+        <li class="rv"><b>Un bulto en el cuello</b><span>En la parte de enfrente, abajo de la manzana de Adán. Sube y baja al tragar.</span></li>
+        <li class="rv d1"><b>Presión al tragar</b><span>Sensación de algo atorado o de presión en el cuello.</span></li>
+        <li class="rv d2"><b>Cambios en la voz</b><span>Ronquera que no se quita.</span></li>
+        <li class="rv"><b>El cuello crece</b><span>Un aumento progresivo de tamaño: el bocio.</span></li>
+        <li class="rv d1"><b>Cambios de energía o peso</b><span>Cansancio, nerviosismo, palpitaciones o cambios de peso sin explicación, por cómo funciona la glándula.</span></li>
+        <li class="rv d2"><b>Un nódulo en un estudio</b><span>Encontrado por su médico o su endocrinólogo en una revisión o en un ultrasonido.</span></li>
+      </ul>
+      <p class="aviso rv">La mayoría de los nódulos de tiroides son benignos. El ultrasonido y, muchas veces, una biopsia dicen cuáles necesitan cirugía.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · OPERAR O VIGILAR -->
+<section class="panel decision" id="decision">
+  <div class="cara"><div class="sombra"></div>
+    <div class="wrap">
+      <div class="cab">
+        <div class="kicker rv">¿Me tengo que operar?</div>
+        <h2 class="rv d1">Cuándo se recomienda operar y cuándo se vigila</h2>
+      </div>
+      <div class="dos">
+        <div class="col op rv">
+          <h3>Se recomienda operar</h3>
+          <ul>
+            <li>Un nódulo con características sospechosas en el ultrasonido o en la biopsia.</li>
+            <li>Un bocio que aprieta: dificultad para tragar o para respirar.</li>
+            <li>Hipertiroidismo que no se controla con medicamento.</li>
+            <li>Cáncer de tiroides confirmado o sospechado.</li>
+          </ul>
+        </div>
+        <div class="col vig rv d1">
+          <h3>Por lo general se vigila</h3>
+          <ul>
+            <li>Un nódulo benigno, sin síntomas: se revisa con ultrasonido cada cierto tiempo.</li>
+            <li>La decisión se toma con su ultrasonido, su biopsia si la hay y sus estudios de función, y se coordina con su endocrinólogo cuando hace falta.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="nota-c rv">Traiga a la valoración su ultrasonido, sus estudios de tiroides y la biopsia si ya se la hicieron: con eso se decide más rápido.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · URGENCIAS -->
+<section class="panel urgencia" id="urgencias">
+  <div class="cara"><div class="sombra"></div>
+    <div class="wrap urg-grid">
+      <div>
+        <div class="kicker rv">Después de la cirugía</div>
+        <h2 class="rv d1">Avise de inmediato o acuda a urgencias si tiene…</h2>
+        <ul class="urg-lista">
+          <li class="rv">Falta de aire o dificultad para respirar.</li>
+          <li class="rv d1">El cuello se hincha rápido o la herida sangra.</li>
+          <li class="rv d2">Hormigueo en los labios o en los dedos, o calambres en las manos.</li>
+          <li class="rv d3">Fiebre, o la herida se pone roja y caliente.</li>
+        </ul>
+      </div>
+      <div class="urg-tel rv d2">
+        <div class="kicker">Urgencias quirúrgicas, a cualquier hora</div>
+        <div class="v">33 3971 8620</div>
+        <p>La mayoría de las molestias después de la cirugía son pasajeras, pero estas no esperan a la cita de control.</p>
+        <a class="btn btn-urg" href="tel:+523339718620">Llamar ahora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · LA CIRUGÍA -->
+<section class="panel cirugia" id="cirugia">
+  <div class="cara"><div class="sombra"></div>
+    <div class="wrap">
+      <div class="cab">
+        <div class="kicker rv">La cirugía</div>
+        <h2 class="rv d1">Cómo es la cirugía de tiroides</h2>
+        <p class="rv d2">Según el caso, se retira la mitad de la glándula (lobectomía) o toda (tiroidectomía total).</p>
+      </div>
+      <ol class="pasos">
+        <li class="rv"><b>Valoración</b><span>Reviso su ultrasonido, la biopsia si la hay y su función tiroidea. Cuando hace falta, lo coordino con su endocrinólogo.</span></li>
+        <li class="rv d1"><b>Anestesia general</b><span>Se decide con el anestesiólogo en una valoración previa, donde se revisan sus antecedentes.</span></li>
+        <li class="rv d2"><b>Una herida en un pliegue</b><span>En la parte baja del cuello, siguiendo un pliegue natural, para que la cicatriz quede escondida.</span></li>
+        <li class="rv clave"><b>Nervios y calcio</b><span>Junto a la tiroides pasan los nervios de la voz y cuatro glándulas pequeñas que controlan el calcio. Se cuidan durante toda la operación.</span></li>
+        <li class="rv d1"><b>La mitad o toda</b><span>Se retira la parte de la glándula que corresponde a su caso y se envía a estudio de patología.</span></li>
+        <li class="rv d2"><b>A casa</b><span>Se vigilan de cerca las primeras horas. La mayoría se va a casa al día siguiente.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · RECUPERACIÓN -->
+<section class="panel recuperacion" id="recuperacion">
+  <div class="cara"><div class="sombra"></div>
+    <div class="wrap">
+      <div class="cab">
+        <div class="kicker rv">Recuperación</div>
+        <h2 class="rv d1">Después de la cirugía</h2>
+      </div>
+      <div class="tres">
+        <div class="rv"><h3>Los primeros días</h3><p>Molestia al tragar y la voz un poco cansada, que se controlan con analgésicos comunes. Las actividades normales se retoman en una a dos semanas.</p></div>
+        <div class="rv d1"><h3>Voz y calcio</h3><p>Algunas personas notan la voz ronca, o un hormigueo en los labios o los dedos por el calcio bajo. Casi siempre es pasajero, pero hay que avisar.</p></div>
+        <div class="rv d2"><h3>Regreso al trabajo</h3><p>Trabajo de escritorio: de una a dos semanas. Con esfuerzo físico: alrededor de tres. Si su trabajo depende de la voz, lo tomamos en cuenta.</p></div>
+      </div>
+      <details class="riesgos rv">
+        <summary>Riesgos de la cirugía</summary>
+        <p>Como toda cirugía, tiene riesgos: ronquera o cambio en la voz por irritación o lesión del nervio que mueve las cuerdas vocales, que en la mayoría de los casos es temporal y en una minoría es permanente; calcio bajo en la sangre por afectación de las glándulas paratiroides, que se nota como hormigueo en las manos y alrededor de la boca y casi siempre se recupera, aunque a veces requiere tratamiento prolongado; sangrado en el cuello, poco frecuente pero la razón por la que se vigila de cerca las primeras horas; infección de la herida y acumulación de líquido; y una cicatriz que, aunque va en un pliegue natural, cicatriza distinto en cada persona. Se suman los riesgos de la anestesia general. Los riesgos que le corresponden a usted se revisan antes de firmar el consentimiento.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · COSTO -->
+<section class="panel costo" id="costo">
+  <div class="cara"><div class="sombra"></div>
+    <div class="wrap costo-grid">
+      <div class="tarjeta-p rv">
+        <div class="e">Honorarios del equipo quirúrgico</div>
+        <div class="cifra" style="font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.15">Se cotizan en la valoración</div>
+        <ul>
+          <li>Cirujano, primer ayudante, anestesiólogo e instrumentista</li>
+          <li>Consultas de control después de la cirugía</li>
+          <li class="no-inc">No incluye:</li>
+          <li class="fuera">Hospital: quirófano, material y estancia</li>
+          <li class="fuera">Consulta de valoración ($800)</li>
+        </ul>
+      </div>
+      <div>
+        <div class="kicker rv">Costo</div>
+        <h2 class="rv d1">Cuánto cuesta la cirugía de tiroides</h2>
+        <p class="rv d2">Depende de si se retira la mitad o toda la glándula y de lo que muestren sus estudios. Por eso el precio se lo doy en la valoración, por escrito, junto con la cotización del hospital.</p>
+        <p class="rv d2">Trabajo con todas las aseguradoras nacionales e internacionales y me ajusto al tabulador de cada una. Traiga los datos de su póliza a la valoración; en la consulta elaboro el informe médico que pide la aseguradora.</p>
+        <p class="rv d3" style="font-size:.86rem">Precios vigentes hasta el 31 de marzo de 2027.</p>
+        <div class="acciones-r rv d3"><a class="btn btn-wa" href="https://wa.me/523313470335?text=Hola%2C%20quiero%20agendar%20una%20valoraci%C3%B3n%20de%20tiroides" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Agendar valoración · $800</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · PREGUNTAS -->
+<section class="panel preguntas" id="preguntas">
+  <div class="cara"><div class="sombra"></div>
+    <div class="wrap estrecho">
+      <div class="cab">
+        <div class="kicker rv">Preguntas frecuentes</div>
+        <h2 class="rv d1">Lo que más me preguntan sobre la tiroides</h2>
+      </div>
+      <div class="faq rv">
+        <details open><summary>¿Todo nódulo de tiroides se opera?</summary><p>No. La mayoría son benignos y sólo se vigilan con ultrasonido. La cirugía se recomienda según cómo se ve el nódulo, su tamaño, los síntomas o el resultado de la biopsia.</p></details>
+        <details><summary>¿Voy a tomar pastilla de por vida?</summary><p>Si se retira toda la glándula, sí: una pastilla de hormona cada día, que es un tratamiento sencillo y bien tolerado. Si se retira sólo la mitad, muchas personas no la necesitan; se revisa caso por caso.</p></details>
+        <details><summary>¿Se me va a quedar ronca la voz?</summary><p>Algunas personas notan la voz ronca o cansada después de la cirugía. Casi siempre es pasajero. Por eso los nervios de la voz se cuidan durante toda la operación.</p></details>
+        <details><summary>¿Se nota mucho la cicatriz?</summary><p>La herida va en un pliegue natural del cuello y, con el tiempo, en la mayoría de las personas se nota poco. Cómo queda depende de cómo cicatriza cada quien.</p></details>
+        <details><summary>¿Cuántos días me quedo en el hospital?</summary><p>La mayoría se va a casa al día siguiente, después de vigilar de cerca las primeras horas.</p></details>
+        <details><summary>¿Trabaja con mi endocrinólogo?</summary><p>Sí. Cuando hace falta, el manejo se coordina con su endocrinólogo antes y después de la cirugía.</p></details>
+        <details><summary>¿Cuándo puedo volver a trabajar?</summary><p>De escritorio, en una a dos semanas; con esfuerzo físico, alrededor de tres. Hablar mucho los primeros días cansa la voz, y eso se toma en cuenta si trabaja con ella.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · CIERRE -->
+<section class="panel cierre" id="contacto">
+  <div class="cara">
+    <div class="wrap">
+      <div class="cierre-grid">
+        <img class="rv" src="img/consulta.webp" alt="Dr. Jason Valdivia en consulta con un paciente" loading="lazy">
+        <div>
+          <div class="kicker rv">Valoración</div>
+          <h2 class="rv d1">¿Tiene un nódulo o bocio?</h2>
+          <p class="rv d2">Traiga su ultrasonido, sus estudios de tiroides y la biopsia si la tiene. Le explico si conviene operar, qué se retiraría y cuánto costaría.</p>
+          <div class="acciones rv d3">
+            <a class="btn btn-wa" href="https://wa.me/523313470335?text=Hola%2C%20quiero%20agendar%20una%20valoraci%C3%B3n%20de%20tiroides" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir cita por WhatsApp</a>
+            <a class="btn btn-line" href="tel:+523339718620">Llamar · 33 3971 8620</a>
+          </div>
+          <div class="datos-c rv">
+            <b>Healthcare by the Sea</b> · De Los Tules 168-10, Jardines de Las Gaviotas, Puerto Vallarta<br>
+            Lunes a jueves 14:00–17:00 y 19:00–20:00 · Viernes 14:00–20:00 · Urgencias a cualquier hora
+          </div>
+        </div>
+      </div>
+      <div class="pie">
+        <div class="pie-marca">
+          <a class="marca" href="index.html"><img src="img/logo-crema.webp" alt="Logotipo JV"><span><b>Dr. Jason Alejandro Valdivia Nájar</b><small>Cirujano General</small></span></a>
+          <p class="legal">Médico cirujano, Universidad de Guadalajara · Céd. prof. 12375155. Cirugía General, Universidad Autónoma de Nayarit · Céd. esp. 14384667. Certificado por el Consejo Mexicano de Cirugía General. Aviso de publicidad COFEPRIS 2614082002A00062.</p>
+        </div>
+        <nav class="pie-links" aria-label="Más páginas">
+          <a href="index.html">Inicio</a>
+          <a href="vesicula.html">Cirugía de vesícula</a>
+          <a href="hernia.html">Cirugía de hernia</a>
+          <a href="quistes-lipomas.html">Quistes y lipomas</a>
+          <a href="https://drjasonvaldivia.com/aviso-de-privacidad/" target="_blank" rel="noopener">Aviso de privacidad</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<a class="flota oculto" href="https://wa.me/523313470335?text=Hola%2C%20quiero%20informes%20de%20cirug%C3%ADa%20de%20tiroides" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg style="color:#fff"><use href="#wa"/></svg></a>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var flota=document.querySelector('.flota');
+  var vh=innerHeight, ancho=innerWidth;
+
+  // Un panel más alto que la pantalla se "pega" cuando su parte de abajo llega al borde,
+  // así se alcanza a leer completo antes de que el siguiente lo cubra.
+  function acomodar(){
+    vh=innerHeight; ancho=innerWidth;
+    panels.forEach(function(p,i){ if(i<panels.length-1) p.style.top=Math.min(0,vh-p.offsetHeight)+'px'; });
+    pintar();
+  }
+
+  // Mientras el siguiente panel sube, el anterior se encoge y se oscurece
+  // (y en pantallas grandes, también se desenfoca).
+  function pintar(){
+    if(!reduce){
+      var desenfoque=ancho>=860;
+      for(var i=0;i<panels.length-1;i++){
+        var top=panels[i+1].getBoundingClientRect().top;
+        var p=Math.min(1,Math.max(0,(vh-top)/vh));
+        var cara=panels[i].firstElementChild;
+        cara.style.transform='scale('+(1-p*.08).toFixed(4)+') translateY('+(-p*3).toFixed(2)+'vh)';
+        cara.querySelector('.sombra').style.opacity=(p*.7).toFixed(3);
+        cara.style.filter=(desenfoque&&p>0.01)?'blur('+(p*3).toFixed(2)+'px)':'';
+      }
+    }
+    var ver=scrollY>vh*.5;
+    flota.classList.toggle('oculto',!ver);
+    document.body.classList.toggle('con-flota',ver);
+  }
+
+  var pendiente=false;
+  addEventListener('scroll',function(){ if(!pendiente){ pendiente=true; requestAnimationFrame(function(){ pendiente=false; pintar(); }); } },{passive:true});
+  // En iPhone la barra de Safari cambia el alto al desplazarse: sólo se recalcula si cambia el ancho.
+  addEventListener('resize',function(){ if(innerWidth!==ancho) acomodar(); });
+  addEventListener('load',acomodar);
+  acomodar();
+
+  // Los enlaces del menú llevan al inicio real de cada sección, debajo de la barra.
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href')); if(!t) return;
+      e.preventDefault();
+      var y=0, el=t; while(el){ y+=el.offsetTop; el=el.offsetParent; }
+      scrollTo({top:Math.max(0,y-66),behavior:reduce?'auto':'smooth'});
+    });
+  });
+
+  // Los textos y tarjetas aparecen suavemente al entrar en pantalla.
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('si'); io.unobserve(e.target); } }); },{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('si'); }); }
+})();
+</script>
+
+</body>
+</html>
