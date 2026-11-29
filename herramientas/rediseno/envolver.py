@@ -88,6 +88,25 @@ body{background:var(--crema)}
 """
 
 
+# Correcciones de texto sobre lo publicado en main (indicación del Dr., 29-nov-2026):
+# lo que no incluyen los honorarios se dice «No incluye: …», nunca «se cotiza aparte».
+REEMPLAZOS = [
+    (" El hospital se cotiza aparte. Valoración $800.", " No incluye el hospital. Valoración $800."),
+    (" El hospital se cotiza aparte y se entrega por escrito antes de programar.", " No incluyen el hospital, cuya cotización se entrega por escrito antes de programar."),
+    ("y lo que cobra el hospital, que se cotiza aparte.", "y lo que cobra el hospital, que no está incluido en los honorarios."),
+    ("Lo que se cotiza aparte: el hospital", "No incluye: el hospital"),
+    (" Hospital quoted separately. Consultation $800 MXN.", " Hospital not included. Consultation $800 MXN."),
+    ("and the hospital's charges, quoted\n  separately.", "and the hospital's charges, which are not included in the fees."),
+    ("What is quoted separately: the hospital", "Not included: the hospital"),
+    (" El hospital (quirófano, material y estancia) se cotiza aparte, porque cambia entre hospitales y según la habitación:",
+     " No incluyen el hospital (quirófano, material y estancia), porque cambia entre hospitales y según la habitación:"),
+    (" El hospital (quirófano, material y estancia) se cotiza aparte:", " No incluyen el hospital (quirófano, material y estancia):"),
+    (" The hospital (operating room, supplies and stay) is quoted separately, because it varies between hospitals and with the room:",
+     " They do not include the hospital (operating room, supplies and stay), because it varies between hospitals and with the room:"),
+    (" The hospital (operating room, supplies and stay) is quoted separately:", " They do not include the hospital (operating room, supplies and stay):"),
+]
+
+
 def git_main(p):
     return subprocess.run(["git", "show", f"main:{p}"], capture_output=True, check=True).stdout.decode("utf-8")
 
@@ -235,6 +254,8 @@ def arma(carpeta, estilos, sprite, script_flota):
 </body>
 </html>
 """
+    for a, b in REEMPLAZOS:
+        html = html.replace(a, b)
     io.open(p, "w", encoding="utf-8", newline="\n").write(html)
     for resto in ("ProcedurePage.dc.html", "illus.png", "logo.png"):
         r = os.path.join(carpeta, resto)
