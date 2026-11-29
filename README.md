@@ -14,7 +14,7 @@ Las páginas usan `support.js`, un runtime que interpola las plantillas `{{ }}` 
 ### Antes de publicar, corra el revisor de rutas
 
 ```bash
-node revisar-rutas.mjs      # debe decir "sin rutas relativas rotas"
+node herramientas/revisar-rutas.mjs      # debe decir "sin rutas relativas rotas"
 ```
 
 ### El conteo de reseñas caduca solo
@@ -25,8 +25,8 @@ viejo**. Estuvo en 70 mientras la ficha iba por 82 — doce reseñas de prueba
 social que el sitio no enseñaba.
 
 ```bash
-node actualizar-resenas.mjs 82            # ensayo
-node actualizar-resenas.mjs 82 --aplicar  # las ocho menciones
+node herramientas/actualizar-resenas.mjs 82            # ensayo
+node herramientas/actualizar-resenas.mjs 82 --aplicar  # las ocho menciones
 ```
 
 ⛔ **El número se LEE de la ficha, no se estima.** Google Maps no entrega texto
@@ -58,6 +58,24 @@ revisor las mira todas.
 > completo del sitio**, invisibles para el paciente y muy visibles para cualquier
 > auditoría. La ilustración ahora es un `<img>` normal, con `alt`, que además sí
 > lee Google.
+
+## ⚠ 2026-11-29 — Lo que NO hay que deshacer al regenerar páginas
+
+- **Un solo médico en el JSON-LD.** Todo `Physician` lleva `"@id": "https://drjasonvaldivia.com/#medico"`
+  y `url` = la portada; la portada tiene el nodo completo (cédula, Consejo, residencia).
+  Antes había ~45 «médicos» distintos, uno por página. Los generadores viejos
+  (`herramientas/regenerar-pagina.mjs`, `generar-anorrectal*.mjs`, `nueva-pagina.mjs`)
+  todavía escriben el schema anterior: si regenera una página, vuelva a aplicar el `@id`.
+- **Precios publicados** (decisión del Dr., 29-nov): honorarios del equipo «desde» en
+  `/costo-de-cirugia/`, en las FAQ de vesícula, hernia y quistes, y en `llms.txt`.
+  Vigentes hasta el **31-mar-2027**: antes de esa fecha, confirmarlos con él o cambiar la vigencia.
+- **Frases COFEPRIS retiradas**: «sin dolor», «pain-free», «definitive solution»,
+  «respuesta inmediata», «laparoscopista», «menos dolor / recuperación más rápida» sin
+  matiz. No volver a escribirlas.
+- **El 0335 no recibe llamadas**: es el WhatsApp del asistente de Quirů. Los `tel:` van al 8620.
+- **`/citas/?lang=en`**: así enlazan las páginas en inglés; la página también adivina el
+  idioma por la página de origen y el idioma del teléfono.
+- **Guiones en `herramientas/`**, bloqueados con una sola regla en `_redirects`.
 
 ## ⚠ CAMBIO DE DOMICILIO — 2026-09-01
 
@@ -106,10 +124,10 @@ no es una verificación: al cambiar este enlace, **resuélvalo y mire dónde cae
 ### Cómo se hizo, y qué correr si vuelve a mudarse
 
 ```bash
-node mudanza-domicilio.mjs            # ensayo
-node mudanza-domicilio.mjs --aplicar  # 44 archivos
-node aviso-mudanza.mjs --aplicar      # el banner de «cambiamos de domicilio»
-node aviso-mudanza.mjs --quitar --aplicar   # para retirarlo dentro de ~1 año
+node herramientas/mudanza-domicilio.mjs            # ensayo
+node herramientas/mudanza-domicilio.mjs --aplicar  # 44 archivos
+node herramientas/aviso-mudanza.mjs --aplicar      # el banner de «cambiamos de domicilio»
+node herramientas/aviso-mudanza.mjs --quitar --aplicar   # para retirarlo dentro de ~1 año
 ```
 
 ⚠ **La lección de esta mudanza**: cambiar las 13 cadenas obvias —los

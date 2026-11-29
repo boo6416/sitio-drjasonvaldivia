@@ -5,6 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="dns-prefetch" href="https://unpkg.com">
+<script>
+/* Idioma de /citas/ (2026-11-29). Antes sólo salía en inglés si el visitante ya
+ * había tocado «EN» en ese navegador; el navegador interno de Facebook llega sin
+ * nada guardado y la mitad del tráfico es de EE. UU. Orden: ?lang= explícito
+ * (lo ponen los botones de las páginas en inglés), luego lo guardado, luego de
+ * qué página venía, luego el idioma del teléfono. Lo leen esta página y agenda.js. */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'en' || q === 'es') { localStorage.setItem('drv_lang', q); return; }
+    if (localStorage.getItem('drv_lang')) return;
+    var r = document.referrer || '';
+    var enRef = /drjasonvaldivia\.com\/(en\/|[a-z-]*-puerto-vallarta\/|gallbladder-surgery\/)/.test(r);
+    var esRef = /drjasonvaldivia\.com\/(cirugia|costo|seguros|credenciales|preguntas|$)/.test(r);
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    var lang = enRef ? 'en' : esRef ? 'es' : (/^en/i.test(nav) ? 'en' : 'es');
+    localStorage.setItem('drv_lang', lang);
+  } catch (e) {}
+})();
+</script>
 <script src="/support.js"></script>
 <title>Agendar consulta | Dr. Jason Valdivia · Puerto Vallarta</title>
 <meta name="description" content="Agende su consulta de cirugía general en Puerto Vallarta. Respuesta el mismo día por WhatsApp. Español e inglés.">
@@ -21,7 +41,7 @@
 <meta property="og:image" content="https://drjasonvaldivia.com/images/dr-office-portrait.jpg">
 <meta property="og:locale" content="es_MX">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Physician","name":"Dr. Jason Alejandro Valdivia Nájar","description":"Cirujano general certificado por el Consejo Mexicano de Cirugía General, con entrenamiento avanzado en cirugía laparoscópica, en Puerto Vallarta.","url":"https://drjasonvaldivia.com/citas/","telephone":"+523339718620","contactPoint":[{"@type":"ContactPoint","contactType":"reservations","telephone":"+523313470335","availableLanguage":["es","en"],"description":"Citas por WhatsApp, respuesta inmediata"},{"@type":"ContactPoint","contactType":"emergency","telephone":"+523339718620","availableLanguage":["es","en"],"description":"Urgencias quirúrgicas"}],"medicalSpecialty":"Surgical","availableLanguage":["es","en"],"priceRange":"$","address":{"@type":"PostalAddress","streetAddress":"Healthcare by the Sea, De Los Tules 168-10, Jardines de Las Gaviotas","addressLocality":"Puerto Vallarta","addressRegion":"Jalisco","postalCode":"48328","addressCountry":"MX"},"geo":{"@type":"GeoCoordinates","latitude":20.6391151,"longitude":-105.2208455},"hasMap":"https://maps.app.goo.gl/MnbK3xqooJie5NaSA","sameAs":["https://www.instagram.com/drjasonvaldivia/","https://www.facebook.com/people/Dr-Jason-Valdivia/61553305432659/","https://maps.app.goo.gl/MnbK3xqooJie5NaSA","https://www.doctoralia.com.mx/perfil/jason-alejandro-valdivia-najar"],"areaServed":{"@type":"City","name":"Puerto Vallarta"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Physician","name":"Dr. Jason Alejandro Valdivia Nájar","description":"Cirujano general certificado por el Consejo Mexicano de Cirugía General, con entrenamiento avanzado en cirugía laparoscópica, en Puerto Vallarta.","url":"https://drjasonvaldivia.com/","telephone":"+523339718620","contactPoint":[{"@type":"ContactPoint","contactType":"reservations","telephone":"+523313470335","availableLanguage":["es","en"],"description":"Citas por WhatsApp"},{"@type":"ContactPoint","contactType":"emergency","telephone":"+523339718620","availableLanguage":["es","en"],"description":"Urgencias quirúrgicas"}],"medicalSpecialty":"Surgical","availableLanguage":["es","en"],"priceRange":"$","address":{"@type":"PostalAddress","streetAddress":"Healthcare by the Sea, De Los Tules 168-10, Jardines de Las Gaviotas","addressLocality":"Puerto Vallarta","addressRegion":"Jalisco","postalCode":"48328","addressCountry":"MX"},"geo":{"@type":"GeoCoordinates","latitude":20.6391151,"longitude":-105.2208455},"hasMap":"https://maps.app.goo.gl/MnbK3xqooJie5NaSA","sameAs":["https://www.instagram.com/drjasonvaldivia/","https://www.facebook.com/people/Dr-Jason-Valdivia/61553305432659/","https://maps.app.goo.gl/MnbK3xqooJie5NaSA","https://www.doctoralia.com.mx/perfil/jason-alejandro-valdivia-najar"],"areaServed":{"@type":"City","name":"Puerto Vallarta"},"@id":"https://drjasonvaldivia.com/#medico"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://drjasonvaldivia.com/"},{"@type":"ListItem","position":2,"name":"Agendar consulta","item":"https://drjasonvaldivia.com/citas/"}]}</script>
 </head>
 <body>
@@ -63,8 +83,8 @@
 
   <h2>Consultorio</h2>
   <p>Healthcare by the Sea · De Los Tules 168-10, Jardines de Las Gaviotas, 48328 Puerto Vallarta, Jalisco.<br> <span class="nota-mudanza"><i>Domicilio nuevo desde septiembre de 2026 — antes en Hospital Multimédica.</i></span><br>
-  Atención en español e inglés. Se aceptan
-  <a href="/seguros/">seguros de gastos médicos mayores</a> y pago particular.</p>
+  Atención en español e inglés. Se trabaja con
+  <a href="/seguros/">todas las aseguradoras</a>, nacionales e internacionales, y pago particular.</p>
 
   <h2>Motivos de consulta más frecuentes</h2>
   <ul>
@@ -115,7 +135,7 @@
 <!-- NAV -->
 <nav style="position:fixed; top:0; left:0; right:0; z-index:200; display:flex; justify-content:space-between; align-items:center; padding:{{ navPadding }}; background:rgba(13,43,62,0.96); backdrop-filter:blur(14px); border-bottom:1px solid rgba(255,180,150,0.12);">
   <a href='/' style='display:flex; align-items:center; gap:12px; text-decoration:none;'>
-    <img src="logo.png" alt="Dr. Jason Valdivia Najar" style="width:38px; height:38px; border-radius:50%; object-fit:cover; flex-shrink:0; background:#fdf0ea;">
+    <img src="logo.png" alt="Dr. Jason Valdivia Nájar" style="width:38px; height:38px; border-radius:50%; object-fit:cover; flex-shrink:0; background:#fdf0ea;">
     <span style="display:flex; flex-direction:column; line-height:1.2;">
       <span style="font-family:'Playfair Display',serif; color:#fdf0ea; font-size:1.05rem; font-weight:600; letter-spacing:0.01em;">Dr. Jason Valdivia</span>
       <span style="font-size:0.62rem; color:rgba(255,255,255,0.5); letter-spacing:0.13em; text-transform:uppercase; font-weight:400;">{{ t.navSub }}</span>
@@ -153,6 +173,12 @@
     <h1 style="font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); color:#fdf0ea; font-weight:500; margin-bottom:1rem;">{{ t.pageTitle }}</h1>
     <p style="color:rgba(255,255,255,0.62); line-height:1.75; font-weight:300; font-size:1rem;">{{ t.pageDesc }}</p>
     <div style="display:inline-flex; align-items:center; gap:8px; margin-top:1.5rem; background:rgba(79,126,168,0.12); border:1px solid rgba(79,126,168,0.35); color:#8ab4d6; padding:0.5rem 1.2rem; border-radius:20px; font-size:0.85rem;">{{ t.priceBadge }}</div>
+    <div style="margin-top:1.6rem;">
+      <a href="{{ t.whatsappHref }}" target="_blank" style="display:inline-flex; align-items:center; gap:10px; background:#25D366; color:#fff; text-decoration:none; padding:0.85rem 1.8rem; border-radius:6px; font-weight:600; font-size:0.95rem;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+        {{ t.whatsappLabel }}
+      </a>
+    </div>
   </div>
 </section>
 
@@ -167,67 +193,8 @@
   </div>
 </section>
 
-<div style="display:flex; align-items:center; gap:16px; max-width:720px; margin:2.5rem auto; padding:0 5%;">
-  <div style="flex:1; height:1px; background:rgba(13,43,62,0.12);"></div>
-  <span style="color:#8b98a3; font-size:0.8rem; letter-spacing:0.05em; white-space:nowrap;">{{ t.altDivider }}</span>
-  <div style="flex:1; height:1px; background:rgba(13,43,62,0.12);"></div>
-</div>
-
-<div style="text-align:center; margin-bottom:1rem;">
-  <button onClick="{{ toggleForm }}" style="background:none; border:1px solid rgba(13,43,62,0.25); color:#0d2b3e; padding:0.65rem 1.4rem; border-radius:6px; font-size:0.85rem; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif;">{{ t.altToggleBtn }}</button>
-</div>
-
-<!-- FORM -->
-<sc-if value="{{ formOpen }}" hint-placeholder-val="{{ false }}">
-<section style="max-width:720px; margin:0 auto; padding:0 5% 4rem;" ref="{{ formScrollRef }}">
-  <p style="text-align:center; color:#42535f; font-size:0.92rem; line-height:1.7; margin-bottom:2.2rem; font-weight:300;">{{ t.formNote }}</p>
-  <form action='../gracias/index' method='POST' name='citas'>
-    <input type="hidden" name="form-name" value="citas">
-    <input type="hidden" name="idioma" value="{{ t.formLangValue }}">
-    <p style="display:none;"><input name="bot-field"></p>
-    <div style="display:grid; grid-template-columns:{{ formCols }}; gap:1.2rem;">
-      <div style="display:flex; flex-direction:column; gap:6px;">
-        <label style="font-size:0.8rem; font-weight:500;">{{ t.fNombre }} <span style="color:#d85a30;">*</span></label>
-        <input type="text" name="nombre" required style="padding:0.75rem 0.9rem; border:1px solid #e5e0d8; border-radius:6px; font-family:'DM Sans',sans-serif; font-size:0.92rem;">
-      </div>
-      <div style="display:flex; flex-direction:column; gap:6px;">
-        <label style="font-size:0.8rem; font-weight:500;">{{ t.fApellido }} <span style="color:#d85a30;">*</span></label>
-        <input type="text" name="apellido" required style="padding:0.75rem 0.9rem; border:1px solid #e5e0d8; border-radius:6px; font-family:'DM Sans',sans-serif; font-size:0.92rem;">
-      </div>
-      <div style="display:flex; flex-direction:column; gap:6px;">
-        <label style="font-size:0.8rem; font-weight:500;">{{ t.fEdad }} <span style="color:#d85a30;">*</span></label>
-        <input type="number" name="edad" min="1" max="120" required style="padding:0.75rem 0.9rem; border:1px solid #e5e0d8; border-radius:6px; font-family:'DM Sans',sans-serif; font-size:0.92rem;">
-      </div>
-      <div style="display:flex; flex-direction:column; gap:6px;">
-        <label style="font-size:0.8rem; font-weight:500;">{{ t.fTelefono }} <span style="color:#d85a30;">*</span></label>
-        <input type="tel" name="telefono" required style="padding:0.75rem 0.9rem; border:1px solid #e5e0d8; border-radius:6px; font-family:'DM Sans',sans-serif; font-size:0.92rem;">
-      </div>
-      <div style="display:flex; flex-direction:column; gap:6px; grid-column:1/-1;">
-        <label style="font-size:0.8rem; font-weight:500;">{{ t.fCorreo }} <span style="color:#d85a30;">*</span></label>
-        <input type="email" name="correo" required style="padding:0.75rem 0.9rem; border:1px solid #e5e0d8; border-radius:6px; font-family:'DM Sans',sans-serif; font-size:0.92rem;">
-      </div>
-      <div style="display:flex; flex-direction:column; gap:6px; grid-column:1/-1;">
-        <label style="font-size:0.8rem; font-weight:500;">{{ t.fMotivo }} <span style="color:#d85a30;">*</span></label>
-        <select name="motivo" required style="padding:0.75rem 0.9rem; border:1px solid #e5e0d8; border-radius:6px; font-family:'DM Sans',sans-serif; font-size:0.92rem;">
-          <option value="">{{ t.fMotivoPlaceholder }}</option>
-          <sc-for list="{{ t.motivoOptions }}" as="opt" hint-placeholder-count="9">
-            <option>{{ opt }}</option>
-          </sc-for>
-        </select>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:6px; grid-column:1/-1;">
-        <label style="font-size:0.8rem; font-weight:500;">{{ t.fMensaje }}</label>
-        <textarea name="mensaje" placeholder="{{ t.fMensajePlaceholder }}" style="padding:0.75rem 0.9rem; border:1px solid #e5e0d8; border-radius:6px; font-family:'DM Sans',sans-serif; font-size:0.92rem; min-height:110px; resize:vertical;"></textarea>
-      </div>
-      <div style="display:flex; gap:10px; align-items:flex-start; grid-column:1/-1;">
-        <input type="checkbox" name="consentimiento" value="Acepta" required style="width:auto; margin-top:3px;">
-        <label style="font-size:0.8rem; color:#42535f; line-height:1.5; font-weight:300;">{{ t.consentText }} <span style="color:#d85a30;">*</span></label>
-      </div>
-      <button type="submit" style="grid-column:1/-1; background:#0d2b3e; color:#fff; border:none; padding:1rem 2rem; border-radius:6px; font-size:1rem; font-weight:600; font-family:'DM Sans',sans-serif; cursor:pointer; margin-top:0.5rem;">{{ t.submitBtn }}</button>
-    </div>
-  </form>
-</section>
-</sc-if>
+<!-- 2026-11-29: aquí estaba el «Llenar formulario de solicitud» (edad y correo obligatorios).
+     Duplicaba la agenda en línea; se quitó para dejar un solo camino más el WhatsApp. -->
 
 <!-- ALT CONTACT -->
 <div style="text-align:center; padding:0 5% 3rem;">
@@ -258,8 +225,8 @@
 
 <footer style="background:#091f2d; padding:2.2rem 6%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
   <div style="display:flex; align-items:center; gap:10px; font-family:'Playfair Display',serif; color:#8ab4d6; font-size:0.92rem;">
-    <img src="logo.png" alt="Dr. Jason Valdivia Najar" style="width:26px; height:26px; border-radius:50%; object-fit:cover; background:#fdf0ea;">
-    Dr. Jason Alejandro Valdivia Najar
+    <img src="logo.png" alt="Dr. Jason Valdivia Nájar" style="width:26px; height:26px; border-radius:50%; object-fit:cover; background:#fdf0ea;">
+    Dr. Jason Alejandro Valdivia Nájar
   </div>
   <p style="color:rgba(255,255,255,0.35); font-size:0.76rem;">{{ t.footerTagline }} &middot; &copy; 2026</p>
 </footer>

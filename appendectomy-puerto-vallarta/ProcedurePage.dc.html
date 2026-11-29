@@ -23,7 +23,7 @@
 <!-- NAV -->
 <nav style="position:fixed; top:0; left:0; right:0; z-index:200; display:flex; justify-content:space-between; align-items:center; padding:{{ navPadding }}; background:rgba(13,43,62,0.96); backdrop-filter:blur(14px); border-bottom:1px solid rgba(255,180,150,0.12);">
   <a href='/' style='display:flex; align-items:center; gap:12px; text-decoration:none;'>
-    <img src="logo.png" alt="Dr. Jason Valdivia Najar" style="width:38px; height:38px; border-radius:50%; object-fit:cover; flex-shrink:0; background:#fdf0ea;">
+    <img src="logo.png" alt="Dr. Jason Valdivia Nájar" style="width:38px; height:38px; border-radius:50%; object-fit:cover; flex-shrink:0; background:#fdf0ea;">
     <span style="display:flex; flex-direction:column; line-height:1.2;">
       <span style="font-family:'Playfair Display',serif; color:#fdf0ea; font-size:1.05rem; font-weight:600; letter-spacing:0.01em;">Dr. Jason Valdivia</span>
       <span style="font-size:0.62rem; color:rgba(255,255,255,0.5); letter-spacing:0.13em; text-transform:uppercase; font-weight:400;">General Surgeon &middot; Puerto Vallarta</span>
@@ -41,7 +41,7 @@
       <li><a href='/#cirugias' style='color:rgba(255,255,255,0.75); text-decoration:none; font-size:0.85rem;'>Procedures</a></li>
       <li><a href='/#testimonios' style='color:rgba(255,255,255,0.75); text-decoration:none; font-size:0.85rem;'>Patients</a></li>
       <li><a href="{{ d.altLangHref }}" style="border:1px solid rgba(79,126,168,0.4); color:#8ab4d6; text-decoration:none; padding:0.35rem 0.85rem; border-radius:20px; font-size:0.72rem;">Español</a></li>
-      <li><a href='/citas/' style='background:#4f7ea8; color:#1b2c3a; text-decoration:none; padding:0.55rem 1.2rem; border-radius:6px; font-weight:600; font-size:0.85rem;'>Book consultation</a></li>
+      <li><a href='/citas/?lang=en' style='background:#4f7ea8; color:#1b2c3a; text-decoration:none; padding:0.55rem 1.2rem; border-radius:6px; font-weight:600; font-size:0.85rem;'>Book consultation</a></li>
     </ul>
   </sc-if>
 </nav>
@@ -50,7 +50,7 @@
   <div style="position:fixed; top:0; left:0; right:0; bottom:0; z-index:190; background:#0d2b3e; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2rem;">
     <a href='/#cirugias' style='color:#fdf0ea; text-decoration:none; font-family:\'Playfair Display\',serif; font-size:1.6rem;'>Procedures</a>
     <a href='/#testimonios' style='color:#fdf0ea; text-decoration:none; font-family:\'Playfair Display\',serif; font-size:1.6rem;'>Patients</a>
-    <a href='/citas/' style='color:#fdf0ea; text-decoration:none; font-family:\'Playfair Display\',serif; font-size:1.6rem;'>Book consultation</a>
+    <a href='/citas/?lang=en' style='color:#fdf0ea; text-decoration:none; font-family:\'Playfair Display\',serif; font-size:1.6rem;'>Book consultation</a>
     <a href="{{ d.altLangHref }}" style="margin-top:1rem; border:1px solid rgba(79,126,168,0.4); color:#8ab4d6; text-decoration:none; padding:0.5rem 1.3rem; border-radius:20px; font-size:0.85rem;">Español</a>
     <button onClick="{{ closeMenu }}" aria-label="Close" style="position:absolute; top:24px; right:24px; background:none; border:none; color:#fdf0ea; font-size:1.8rem; cursor:pointer;">&times;</button>
   </div>
@@ -66,7 +66,7 @@
       <h1 style="font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.9rem); color:#fdf0ea; font-weight:500; line-height:1.18; margin-bottom:1.3rem;">{{ d.title }}</h1>
       <p style="font-size:1.02rem; color:rgba(255,255,255,0.62); line-height:1.8; font-weight:300; margin-bottom:2rem;">{{ d.lede }}</p>
       <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-        <a href='/citas/' style='background:#4f7ea8; color:#1b2c3a; text-decoration:none; padding:0.9rem 1.7rem; border-radius:6px; font-weight:600; font-size:0.9rem;'>Book consultation</a>
+        <a href='/citas/?lang=en' style='background:#4f7ea8; color:#1b2c3a; text-decoration:none; padding:0.9rem 1.7rem; border-radius:6px; font-weight:600; font-size:0.9rem;'>Book consultation</a>
         <a href="{{ d.whatsappHref }}" target="_blank" style="display:inline-flex; align-items:center; gap:8px; background:#25D366; color:#fff; text-decoration:none; padding:0.9rem 1.7rem; border-radius:6px; font-weight:600; font-size:0.9rem;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
           WhatsApp
@@ -149,15 +149,15 @@
   <h2 style="font-family:'Playfair Display',serif; color:#fdf0ea; font-size:clamp(1.4rem,2.4vw,1.8rem); font-weight:500; margin-bottom:0.8rem;">{{ d.finalTitle }}</h2>
   <p style="color:rgba(255,255,255,0.6); font-size:0.94rem; margin-bottom:1.6rem; font-weight:300;">{{ d.finalText }}</p>
   <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
-    <a href='/citas/' style='background:#4f7ea8; color:#1b2c3a; text-decoration:none; padding:0.9rem 1.7rem; border-radius:6px; font-weight:600; font-size:0.9rem;'>Book consultation</a>
+    <a href='/citas/?lang=en' style='background:#4f7ea8; color:#1b2c3a; text-decoration:none; padding:0.9rem 1.7rem; border-radius:6px; font-weight:600; font-size:0.9rem;'>Book consultation</a>
     <a href="{{ d.whatsappHref }}" target="_blank" style="background:#25D366; color:#fff; text-decoration:none; padding:0.9rem 1.7rem; border-radius:6px; font-weight:600; font-size:0.9rem;">WhatsApp</a>
   </div>
 </section>
 
 <footer style="background:#091f2d; padding:2.2rem 6%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
   <div style="display:flex; align-items:center; gap:10px; font-family:'Playfair Display',serif; color:#8ab4d6; font-size:0.92rem;">
-    <img src="logo.png" alt="Dr. Jason Valdivia Najar" style="width:26px; height:26px; border-radius:50%; object-fit:cover; background:#fdf0ea;">
-    Dr. Jason Alejandro Valdivia Najar
+    <img src="logo.png" alt="Dr. Jason Valdivia Nájar" style="width:26px; height:26px; border-radius:50%; object-fit:cover; background:#fdf0ea;">
+    Dr. Jason Alejandro Valdivia Nájar
   </div>
   <p style="color:rgba(255,255,255,0.35); font-size:0.76rem;">General Surgeon · Board-Certified · Puerto Vallarta, Jalisco &middot; &copy; 2026</p>
 </footer>
@@ -166,7 +166,7 @@
   <div style="height:64px;"></div>
   <div style="position:fixed; bottom:0; left:0; right:0; z-index:150; display:flex; background:#0d2b3e; border-top:1px solid rgba(255,255,255,0.1); box-shadow:0 -8px 24px rgba(0,0,0,0.25);">
     <a href="{{ d.whatsappHref }}" target="_blank" style="flex:1; display:flex; align-items:center; justify-content:center; gap:8px; background:#25D366; color:#fff; text-decoration:none; padding:0.95rem; font-weight:600; font-size:0.85rem;">WhatsApp</a>
-    <a href='/citas/' style='flex:1; display:flex; align-items:center; justify-content:center; gap:8px; background:#4f7ea8; color:#1b2c3a; text-decoration:none; padding:0.95rem; font-weight:600; font-size:0.85rem; border-left:1px solid rgba(255,255,255,0.15);'>Book</a>
+    <a href='/citas/?lang=en' style='flex:1; display:flex; align-items:center; justify-content:center; gap:8px; background:#4f7ea8; color:#1b2c3a; text-decoration:none; padding:0.95rem; font-weight:600; font-size:0.85rem; border-left:1px solid rgba(255,255,255,0.15);'>Book</a>
   </div>
 </sc-if>
 

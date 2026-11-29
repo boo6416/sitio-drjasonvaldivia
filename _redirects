@@ -82,10 +82,12 @@ https://www.surgerypuertovallarta.com/*   https://drjasonvaldivia.com/en/   301!
 
 /_pendiente/*             /404.html   404!
 /README.md                /404.html   404!
-/auditar-arbol.mjs        /404.html   404!
-/revisar-rutas.mjs        /404.html   404!
-/generar-aviso.mjs        /404.html   404!
-/leer-docx.mjs            /404.html   404!
+
+# 2026-11-29: TODOS los guiones viven en herramientas/ y se corren desde la raiz
+# (node herramientas/x.mjs). Una sola regla los oculta: ya no hace falta una
+# linea por archivo. Antes de esto, 13 guiones nuevos quedaron publicos (200),
+# dos con correos de cuentas del Dr.
+/herramientas/*           /404.html   404!
 
 # ── 2026-08-17: los guiones que se agregaron DESPUÉS y nadie tapó ───────────
 #
@@ -107,13 +109,6 @@ https://www.surgerypuertovallarta.com/*   https://drjasonvaldivia.com/en/   301!
 #
 # Recordatorio de por qué van uno por uno: Netlify NO admite comodines de
 # extensión. `/*.mjs` no coincide con nada.
-/alinear-direccion.mjs      /404.html   404!
-/anadir-faq-coloquial.mjs   /404.html   404!
-/anadir-sameas.mjs          /404.html   404!
-/fechar-sitemap.mjs         /404.html   404!
-/generar-anorrectal.mjs     /404.html   404!
-/generar-anorrectal-en.mjs  /404.html   404!
-/limpiar-index-html.mjs     /404.html   404!
 
 # ══════════ Una página, una URL — 2026-08-17 ══════════
 #
