@@ -15,7 +15,8 @@ RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 os.chdir(RAIZ)
 NO_TOCAR = {"citas", "gracias", "fr"}  # citas es la app de agenda; gracias no tiene texto estático; fr va aparte
 
-BEACON = ('<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+GA = '<!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-68QB02B4QV"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-68QB02B4QV");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(\'a[href*="wa.me"],a[href^="tel:"]\');if(a)gtag("event",a.href.indexOf("wa.me")>-1?"clic_whatsapp":"clic_llamada",{pagina:location.pathname});});</script><!-- End Google Analytics -->'
+BEACON = GA + chr(10) + ('<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
           'data-cf-beacon=\'{"token": "47224f9db6ad4e2fa528f2a79a824144"}\'></script><!-- End Cloudflare Web Analytics -->')
 WA = "https://wa.me/523313470335?text="
 T = {
