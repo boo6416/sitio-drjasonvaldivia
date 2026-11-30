@@ -13,6 +13,8 @@ Qué hace con cada página:
 Las páginas nuevas ya no usan support.js ni React: son HTML estático.
 """
 import html as H, io, json, os, re, shutil, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pie import pie_guias  # noqa: E402
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PROTO = os.path.join(RAIZ, "herramientas", "rediseno", "prototipo")
@@ -142,6 +144,7 @@ def arma(archivo, carpeta):
     vp = re.search(r'<meta name="viewport"[^>]*>\n', nuevo)
     nuevo = nuevo[: vp.end()] + seo + "\n" + faq + "\n" + nuevo[vp.end():]
     nuevo = nuevo.replace("</body>", BEACON + "\n</body>") if "</body>" in nuevo else nuevo + "\n" + BEACON + "\n"
+    nuevo = pie_guias(nuevo)
     assert not re.search(r"rototip|rototyp", nuevo), f"{archivo}: quedó la palabra prototipo"
     destino = os.path.join(RAIZ, carpeta, "index.html") if carpeta else os.path.join(RAIZ, "index.html")
     io.open(destino, "w", encoding="utf-8", newline="\n").write(nuevo)

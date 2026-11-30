@@ -17,6 +17,7 @@ import datetime, html as H, importlib.util, io, json, os, re, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(AQUI))
 import envolver as E  # noqa: E402  (barra, pie, CSS base; hace chdir a la raíz del repo)
+from pie import pie_guias  # noqa: E402
 
 DOM = "https://drjasonvaldivia.com"
 FECHA = sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().isoformat()
@@ -236,6 +237,7 @@ def arma(P, lang, por_clave, estilos, sprite, flota):
 </body>
 </html>
 """
+    html = pie_guias(html)
     for malo in ("se cotiza aparte", "quoted separately", "el mejor", "sin dolor", "garantiz", "painless", "guarantee"):
         assert malo not in html.lower(), f"{P['carpeta']}: «{malo}»"
     os.makedirs(P["carpeta"], exist_ok=True)
