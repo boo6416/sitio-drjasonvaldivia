@@ -45,13 +45,6 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://drjasonvaldivia.com/"},{"@type":"ListItem","position":2,"name":"Agendar consulta","item":"https://drjasonvaldivia.com/citas/"}]}</script>
 </head>
 <body>
-<div id="aviso-mudanza-2026" style="background:#fdf0ea;border-bottom:3px solid #0d2b3e;font-family:'DM Sans',system-ui,sans-serif;padding:0.85rem 6%;">
-  <p style="max-width:1120px;margin:0 auto;font-size:0.92rem;line-height:1.6;color:#0d2b3e;">
-    <strong>📍 El consultorio cambió de domicilio.</strong> Desde septiembre de 2026 la <b>consulta</b> es en <b>Healthcare by the Sea</b>, De Los Tules 168-10, Jardines de Las Gaviotas, Puerto Vallarta — ya no en Hospital Multimédica.
-    <a href="https://maps.app.goo.gl/MnbK3xqooJie5NaSA" target="_blank" rel="noopener" style="color:#0d2b3e;text-decoration:underline;white-space:nowrap;">Cómo llegar ↗</a>
-  </p>
-</div>
-
 <!-- Respaldo estático para quien no ejecuta JavaScript. Mismo patrón que la
      portada y las páginas de procedimiento: el HTML crudo traía título,
      descripción y datos estructurados, pero su encabezado era una plantilla sin
@@ -82,7 +75,7 @@
   </p>
 
   <h2>Consultorio</h2>
-  <p>Healthcare by the Sea · De Los Tules 168-10, Jardines de Las Gaviotas, 48328 Puerto Vallarta, Jalisco.<br> <span class="nota-mudanza"><i>Domicilio nuevo desde septiembre de 2026 — antes en Hospital Multimédica.</i></span><br>
+  <p>Healthcare by the Sea · De Los Tules 168-10, Jardines de Las Gaviotas, 48328 Puerto Vallarta, Jalisco.<br><br>
   Atención en español e inglés. Se trabaja con
   <a href="/seguros/">todas las aseguradoras</a>, nacionales e internacionales, y pago particular.</p>
 
@@ -92,6 +85,7 @@
     <li><a href="/cirugia-de-hernia/">Valoración para cirugía de hernia</a></li>
     <li><a href="/cirugia-antirreflujo/">Valoración para cirugía antirreflujo o hernia hiatal</a></li>
     <li><a href="/cirugia-de-apendice/">Valoración para apendicectomía</a></li>
+    <li><a href="/cirugia-de-quistes-y-lipomas/">Valoración de quistes, lipomas y bolitas en la piel</a></li>
     <li><a href="/cirugia-de-tiroides/">Valoración para cirugía de tiroides</a></li>
     <li><a href="/cirugia-de-urgencia/">Urgencia quirúrgica</a></li>
   </ul>
@@ -172,9 +166,10 @@
   <div style="position:relative; z-index:1; max-width:640px; margin:0 auto;">
     <h1 style="font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); color:#fdf0ea; font-weight:500; margin-bottom:1rem;">{{ t.pageTitle }}</h1>
     <p style="color:rgba(255,255,255,0.62); line-height:1.75; font-weight:300; font-size:1rem;">{{ t.pageDesc }}</p>
-    <div style="display:inline-flex; align-items:center; gap:8px; margin-top:1.5rem; background:rgba(79,126,168,0.12); border:1px solid rgba(79,126,168,0.35); color:#8ab4d6; padding:0.5rem 1.2rem; border-radius:20px; font-size:0.85rem;">{{ t.priceBadge }}</div>
+    <div style="display:inline-flex; align-items:center; gap:8px; margin-top:1.5rem; background:rgba(79,126,168,0.12); border:1px solid rgba(79,126,168,0.35); color:#cfe2f1; padding:0.5rem 1.2rem; border-radius:20px; font-size:0.9rem;">{{ t.priceBadge }}</div>
+    <p style="margin-top:0.9rem; color:#fdf0ea; font-size:0.9rem; letter-spacing:0.01em;">{{ t.confianza }}</p>
     <div style="margin-top:1.6rem;">
-      <a href="{{ t.whatsappHref }}" target="_blank" style="display:inline-flex; align-items:center; gap:10px; background:#25D366; color:#fff; text-decoration:none; padding:0.85rem 1.8rem; border-radius:6px; font-weight:600; font-size:0.95rem;">
+      <a href="{{ t.whatsappHref }}" target="_blank" style="display:inline-flex; align-items:center; gap:10px; background:#25D366; color:#06331a; text-decoration:none; padding:0.95rem 1.9rem; border-radius:999px; font-weight:700; font-size:1rem;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
         {{ t.whatsappLabel }}
       </a>
@@ -246,7 +241,7 @@
 
     <h3 style="font-size:1.05rem;color:#0d2b3e;margin:1.6rem 0 .5rem;">Dónde y a qué hora</h3>
     <p>Consultorio en <strong>Healthcare by the Sea</strong>, De Los Tules 168-10, Jardines de Las Gaviotas, Puerto Vallarta, Jalisco.<br>
-    Horario de consulta: <strong>lunes a viernes, de 2:00 a 8:00 p.m.</strong><br>
+    Horario de consulta: <strong>lunes a jueves de 2:00 a 5:00 p.m. y de 7:00 a 8:00 p.m.; viernes de 2:00 a 8:00 p.m.</strong> Urgencias quirúrgicas a cualquier hora: <a href="tel:+523339718620" style="color:#2f6690;">33 3971 8620</a>.<br>
     <a href="https://maps.app.goo.gl/MnbK3xqooJie5NaSA" style="color:#2f6690;">Cómo llegar</a></p>
 
     <h3 style="font-size:1.05rem;color:#0d2b3e;margin:1.6rem 0 .5rem;">Qué conviene traer</h3>
@@ -296,7 +291,8 @@ const CONTENT = {
     navSub: 'Cirujano General · Puerto Vallarta',
     navAbout: 'Sobre mí', navProc: 'Procedimientos', langSwitchLabel: 'EN',
     pageTitle: 'Agende su cita', pageDesc: 'Elija un horario libre de la agenda del consultorio. Su lugar queda apartado y se le confirma por WhatsApp.',
-    priceBadge: 'Costo de consulta: $800 MXN',
+    priceBadge: 'Valoración $800 MXN · Sale con diagnóstico y precio por escrito',
+    confianza: '★ 5.0 en Google (84 opiniones) · Más de 1,000 cirugías · Cirujano General certificado',
     calendlyNote: 'Estos son los horarios realmente libres en la agenda del consultorio.',
     altDivider: '¿PREFIERE OTRA FORMA DE CONTACTO?',
     altToggleBtn: 'Llenar formulario de solicitud',
@@ -304,7 +300,7 @@ const CONTENT = {
     formLangValue: 'Español',
     fNombre: 'Nombre', fApellido: 'Apellido', fEdad: 'Edad', fTelefono: 'Teléfono / WhatsApp', fCorreo: 'Correo electrónico',
     fMotivo: 'Motivo de consulta', fMotivoPlaceholder: '— Seleccione el motivo —',
-    motivoOptions: ['Valoración para cirugía de vesícula', 'Valoración para cirugía de hernia', 'Valoración para cirugía antirreflujo / hernia hiatal', 'Valoración para apendicectomía', 'Valoración para cirugía de tiroides', 'Masas, quistes o tejidos blandos', 'Dolor abdominal / diagnóstico', 'Segunda opinión', 'Otro'],
+    motivoOptions: ['Valoración para cirugía de vesícula', 'Valoración para cirugía de hernia', 'Valoración para cirugía antirreflujo / hernia hiatal', 'Valoración para apendicectomía', 'Valoración para cirugía de tiroides', 'Quistes, lipomas o bolitas en la piel', 'Dolor abdominal / diagnóstico', 'Segunda opinión', 'Otro'],
     fMensaje: 'Mensaje (opcional)', fMensajePlaceholder: 'Describa brevemente su situación, síntomas o dudas...',
     consentText: 'Acepto que mis datos sean utilizados para responder a mi solicitud de cita. En caso de agendar una consulta, se creará un expediente clínico con mi información.',
     submitBtn: 'Enviar solicitud de cita',
@@ -317,7 +313,7 @@ const CONTENT = {
       { q: '¿Qué métodos de pago se aceptan?', a: 'Se aceptan pagos en efectivo, tarjetas de crédito y débito, transferencia bancaria y seguros de gastos médicos mayores.' },
       { q: '¿Qué incluye la consulta?', a: 'Exploración física completa, creación de historial médico, análisis de estudios y resultados, recomendaciones de abordaje quirúrgico si es necesario, detalles del procedimiento y la recuperación, así como resolución de todas sus dudas.' },
       { q: '¿En cuánto tiempo recibo respuesta a mi solicitud?', a: 'El mismo día o en un plazo máximo de 24 horas hábiles.' },
-      { q: '¿Dónde está ubicado el consultorio?', a: 'La CONSULTA es en Healthcare by the Sea, De Los Tules 168-10, Jardines de Las Gaviotas, Puerto Vallarta, Jalisco — domicilio nuevo desde septiembre de 2026; antes se atendía en Hospital Multimédica.' },
+      { q: '¿Dónde está ubicado el consultorio?', a: 'La CONSULTA es en Healthcare by the Sea, De Los Tules 168-10, Jardines de Las Gaviotas, Puerto Vallarta, Jalisco.' },
       { q: '¿Atiende en inglés?', a: 'Sí, atiendo pacientes en español e inglés con total fluidez.' },
     ],
     footerTagline: 'Cirujano General · Certificado · Puerto Vallarta, Jalisco',
@@ -326,7 +322,8 @@ const CONTENT = {
     navSub: 'General Surgeon · Puerto Vallarta',
     navAbout: 'About', navProc: 'Procedures', langSwitchLabel: 'ES',
     pageTitle: 'Book your appointment', pageDesc: 'Pick a free time from the practice calendar. Your slot is held and confirmed by WhatsApp.',
-    priceBadge: 'Consultation fee: $800 MXN (~$45 USD)',
+    priceBadge: 'Consultation $800 MXN (~$45 USD) · Written diagnosis and price',
+    confianza: '★ 5.0 on Google (84 reviews) · 1,000+ surgeries · Board-certified general surgeon',
     calendlyNote: 'These are the times actually open in the practice calendar.',
     altDivider: 'PREFER ANOTHER WAY TO REACH OUT?',
     altToggleBtn: 'Fill out request form instead',
@@ -334,7 +331,7 @@ const CONTENT = {
     formLangValue: 'English',
     fNombre: 'First name', fApellido: 'Last name', fEdad: 'Age', fTelefono: 'Phone / WhatsApp', fCorreo: 'Email',
     fMotivo: 'Reason for consultation', fMotivoPlaceholder: '— Select a reason —',
-    motivoOptions: ['Gallbladder surgery evaluation', 'Hernia repair evaluation', 'Anti-reflux / hiatal hernia surgery evaluation', 'Appendectomy evaluation', 'Thyroid surgery evaluation', 'Masses, cysts or soft tissue', 'Abdominal pain / diagnosis', 'Second opinion', 'Other'],
+    motivoOptions: ['Gallbladder surgery evaluation', 'Hernia repair evaluation', 'Anti-reflux / hiatal hernia surgery evaluation', 'Appendectomy evaluation', 'Thyroid surgery evaluation', 'Cysts, lipomas or lumps under the skin', 'Abdominal pain / diagnosis', 'Second opinion', 'Other'],
     fMensaje: 'Message (optional)', fMensajePlaceholder: 'Briefly describe your situation, symptoms or questions...',
     consentText: 'I agree that my information will be used to respond to my appointment request. If a consultation is scheduled, a clinical record will be created with my information.',
     submitBtn: 'Send appointment request',
@@ -347,7 +344,7 @@ const CONTENT = {
       { q: 'What payment methods are accepted?', a: 'Cash, credit and debit cards, bank transfer, and major medical insurance are accepted.' },
       { q: 'What does the consultation include?', a: 'Complete physical examination, medical history, review of studies and test results, surgical approach recommendations if needed, procedure and recovery details, and answers to all your questions.' },
       { q: 'How soon will I receive a response?', a: 'The same day or within a maximum of 24 business hours.' },
-      { q: 'Where is the office located?', a: 'OFFICE VISITS are at Healthcare by the Sea, De Los Tules 168-10, Jardines de Las Gaviotas, Puerto Vallarta, Jalisco — a new address as of September 2026; the office was previously at Hospital Multimédica.' },
+      { q: 'Where is the office located?', a: 'OFFICE VISITS are at Healthcare by the Sea, De Los Tules 168-10, Jardines de Las Gaviotas, Puerto Vallarta, Jalisco.' },
       { q: 'Do you speak English?', a: 'Yes — all consultations, explanations, and follow-ups are available in fluent English.' },
     ],
     footerTagline: 'General Surgeon · Board-Certified · Puerto Vallarta, Jalisco',

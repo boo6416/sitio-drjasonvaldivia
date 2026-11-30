@@ -26,7 +26,7 @@
 <style>
 :root{
   /* Colores tomados tal cual del sitio actual */
-  --navy:#0d2b3e; --navy-d:#091f2d; --navy-m:#123549; --azul:#4f7ea8; --celeste:#8ab4d6;
+  --navy:#0d2b3e; --navy-d:#091f2d; --navy-m:#123549; --azul:#3d6a93; --celeste:#8ab4d6;
   --crema:#faf7f2; --durazno:#fdf0ea; --tinta:#14293a; --gris:#5a6b78; --linea:#e6dfd4;
   --wa:#25D366; --wa-d:#1da851;
   --serif:'Playfair Display',Georgia,'Times New Roman',serif;
@@ -381,7 +381,7 @@ body{background:var(--crema)}
 </footer>
 </main>
 <a class="flota oculto" href="https://wa.me/523313470335?text=Hola%2C%20quiero%20agendar%20una%20valoraci%C3%B3n" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg style="color:#fff"><use href="#wa"/></svg></a>
-<script>(function(){var f=document.querySelector('.flota');function v(){f.classList.toggle('oculto',scrollY<innerHeight*.5)}addEventListener('scroll',v,{passive:true});v();})();</script>
+<style>@media (max-width:860px){body.con-flota .nav-wa{display:none}body.con-flota{padding-bottom:88px}}</style><script>(function(){var f=document.querySelector('.flota');function v(){f.classList.toggle('oculto',scrollY<innerHeight*.5);document.body.classList.toggle('con-flota',!f.classList.contains('oculto'))}addEventListener('scroll',v,{passive:true});v();})();</script>
 <!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-68QB02B4QV"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-68QB02B4QV");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"],a[href^="tel:"]');if(a)gtag("event",a.href.indexOf("wa.me")>-1?"clic_whatsapp":"clic_llamada",{pagina:location.pathname});});</script><!-- End Google Analytics -->
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "47224f9db6ad4e2fa528f2a79a824144"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

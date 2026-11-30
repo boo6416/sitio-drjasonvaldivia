@@ -176,7 +176,11 @@ def base_nueva():
     s = io.open("cirugia-de-vesicula/index.html", encoding="utf-8").read()
     estilos = re.findall(r"<style>\n.*?</style>", s, re.S)[0]  # el CSS del diseño (colores, barra, botones, pie)
     sprite = re.search(r'<svg width="0" height="0".*?</svg>', s, re.S).group(0)
-    script_flota = ("<script>(function(){var f=document.querySelector('.flota');function v(){f.classList.toggle('oculto',scrollY<innerHeight*.5)}"
+    # con-flota: en móvil, cuando sale el botón flotante se esconde el de la barra (no dos WhatsApp a la vez)
+    # y el texto deja espacio abajo para que el flotante no lo tape (revisión de diseño 30-nov-2026)
+    script_flota = ("<style>@media (max-width:860px){body.con-flota .nav-wa{display:none}body.con-flota{padding-bottom:88px}}</style>"
+                    "<script>(function(){var f=document.querySelector('.flota');function v(){f.classList.toggle('oculto',scrollY<innerHeight*.5);"
+                    "document.body.classList.toggle('con-flota',!f.classList.contains('oculto'))}"
                     "addEventListener('scroll',v,{passive:true});v();})();</script>")
     return estilos, sprite, script_flota
 

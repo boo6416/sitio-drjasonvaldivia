@@ -124,6 +124,29 @@ def boton_pasos(s, carpeta):
     return s.replace("</head>", CSS_PASOS + "</head>", 1)
 
 
+CONFIANZA = {
+    "es": "★ 5.0 en Google (84 reseñas) · Más de 1,000 cirugías · Cirujano General certificado",
+    "en": "★ 5.0 on Google (84 reviews) · 1,000+ surgeries · Board-certified general surgeon",
+}
+CSS_CONFIANZA = ("<style>.confianza{margin:14px 0 0;font-size:.95rem;color:rgba(253,240,234,.88);letter-spacing:.01em}"
+                 ".confianza b{color:#ffd27a;font-weight:600}</style>\n")
+
+
+def confianza(s, carpeta):
+    """Prueba social pegada al primer botón de cita (revisión de marketing 30-nov-2026): quien llega por
+    anuncio a una cirugía no pasa por la portada, que era el único lugar con las reseñas y el 1,000+."""
+    if carpeta in ("", "en"):
+        return s
+    lang = "en" if re.search(r'<html lang="en', s) else "es"
+    i = s.find('<div class="acciones')
+    if i < 0:
+        return s
+    j = s.index("</div>", i) + len("</div>")
+    txt = CONFIANZA[lang].replace("★ 5.0", "<b>★ 5.0</b>", 1)
+    s = s[:j] + f'\n        <p class="confianza rv d3">{txt}</p>' + s[j:]
+    return s.replace("</head>", CSS_CONFIANZA + "</head>", 1)
+
+
 def arma(archivo, carpeta):
     nuevo = io.open(os.path.join(PROTO, archivo), encoding="utf-8").read()
     if not nuevo.lstrip().lower().startswith("<!doctype"):
@@ -139,6 +162,7 @@ def arma(archivo, carpeta):
     nuevo = re.sub(r"<title>.*?</title>\n?", "", nuevo, count=1, flags=re.S)
     nuevo = re.sub(r'<meta name="claude:viewport-fit-sides"[^>]*>\n?', "", nuevo)
     nuevo = boton_pasos(nuevo, carpeta)
+    nuevo = confianza(nuevo, carpeta)
     faq = faq_jsonld(nuevo)
     nuevo = enlaces(nuevo)  # antes de meter la cabeza SEO, para que la canónica y el hreflang no se vuelvan relativos
     vp = re.search(r'<meta name="viewport"[^>]*>\n', nuevo)
