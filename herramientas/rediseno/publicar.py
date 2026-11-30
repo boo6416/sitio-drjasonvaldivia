@@ -54,7 +54,8 @@ def cabeza_seo(viejo):
             continue
         partes.append(f'<script type="application/ld+json">{js}</script>')
     assert partes and partes[0].startswith("<title>"), "sin <title> en la página publicada"
-    return "\n".join(partes)
+    # canónica y hreflang siempre con dirección completa (Google la exige en hreflang)
+    return re.sub(r'(<link rel="(?:canonical|alternate)"[^>]*?href=")/', r"\1https://drjasonvaldivia.com/", "\n".join(partes))
 
 
 def faq_jsonld(nuevo):
@@ -89,6 +90,37 @@ def enlaces(s):
     return re.sub(r'(href="/[^"]*")\s+target="_blank"(?:\s+rel="noopener")?', r"\1", s)
 
 
+def pasos_por_carpeta():
+    """carpeta del procedimiento -> (url de su página paso a paso, h1), de pasos/contenido_*.py."""
+    import importlib.util
+    d = {}
+    for f in ("contenido_es.py", "contenido_en.py"):
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pasos", f)
+        if os.path.exists(p):
+            s = importlib.util.spec_from_file_location(f[:-3], p); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
+            for P in m.PAGINAS:
+                d[P["carpeta"].split("/")[0]] = (f"/{P['carpeta']}/", P["h1"])
+    return d
+
+
+PASOS = pasos_por_carpeta()
+CSS_PASOS = ("<style>.ver-pasos{margin:28px 0 0;text-align:center}.ver-pasos a{display:inline-flex;align-items:center;gap:8px;"
+             "background:var(--navy);color:var(--durazno);text-decoration:none;padding:.85rem 1.4rem;border-radius:999px;font-weight:600}"
+             ".ver-pasos a:hover{background:var(--navy-d)}</style>\n")
+
+
+def boton_pasos(s, carpeta):
+    """Botón de la sección «Cómo es la cirugía» hacia la página paso a paso (enlace mutuo, SEO)."""
+    if carpeta not in PASOS:
+        return s
+    u, h1 = PASOS[carpeta]
+    i = s.find('id="cirugia"')
+    assert i > 0, f"{carpeta}: sin sección cirugia"
+    j = s.index("</ol>", i) + len("</ol>")
+    s = s[:j] + f'\n      <p class="ver-pasos rv"><a href="{u}">{h1} →</a></p>' + s[j:]
+    return s.replace("</head>", CSS_PASOS + "</head>", 1)
+
+
 def arma(archivo, carpeta):
     nuevo = io.open(os.path.join(PROTO, archivo), encoding="utf-8").read()
     if not nuevo.lstrip().lower().startswith("<!doctype"):
@@ -103,9 +135,11 @@ def arma(archivo, carpeta):
     seo = cabeza_seo(publicado(carpeta))
     nuevo = re.sub(r"<title>.*?</title>\n?", "", nuevo, count=1, flags=re.S)
     nuevo = re.sub(r'<meta name="claude:viewport-fit-sides"[^>]*>\n?', "", nuevo)
+    nuevo = boton_pasos(nuevo, carpeta)
+    faq = faq_jsonld(nuevo)
+    nuevo = enlaces(nuevo)  # antes de meter la cabeza SEO, para que la canónica y el hreflang no se vuelvan relativos
     vp = re.search(r'<meta name="viewport"[^>]*>\n', nuevo)
-    nuevo = nuevo[: vp.end()] + seo + "\n" + faq_jsonld(nuevo) + "\n" + nuevo[vp.end():]
-    nuevo = enlaces(nuevo)
+    nuevo = nuevo[: vp.end()] + seo + "\n" + faq + "\n" + nuevo[vp.end():]
     nuevo = nuevo.replace("</body>", BEACON + "\n</body>") if "</body>" in nuevo else nuevo + "\n" + BEACON + "\n"
     assert not re.search(r"rototip|rototyp", nuevo), f"{archivo}: quedó la palabra prototipo"
     destino = os.path.join(RAIZ, carpeta, "index.html") if carpeta else os.path.join(RAIZ, "index.html")
