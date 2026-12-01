@@ -21,6 +21,7 @@ FECHA = sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().isoformat()
 P.FECHA = FECHA
 
 from pie import pie_guias  # noqa: E402
+from aseguradoras import CSS as ASEG_CSS, rejilla  # noqa: E402
 
 
 def carga(nombre):
@@ -112,7 +113,7 @@ def arma(G, lang, por_clave, estilos, sprite, flota):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
 <style>:root{{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}}body{{margin:0}}img{{max-width:100%}}[hidden]{{display:none!important}}</style>
 {estilos}
-<style>{E.PROSA_CSS}{P.CSS}.prosa h2[id]{{scroll-margin-top:80px}}</style>
+<style>{E.PROSA_CSS}{P.CSS}.prosa h2[id]{{scroll-margin-top:80px}}{ASEG_CSS}</style>
 </head>
 <body>
 {sprite}
@@ -165,7 +166,7 @@ def arma(G, lang, por_clave, estilos, sprite, flota):
 </body>
 </html>
 """
-    html = pie_guias(html)
+    html = pie_guias(html).replace("<!--ASEGURADORAS-->", rejilla(lang))
     for malo in ("se cotiza aparte", "quoted separately", "el mejor", "the best", "sin dolor", "painless", "garantiz", "guarantee", "no estoy en red"):
         assert malo not in html.lower(), f"{G['carpeta']}: «{malo}»"
     os.makedirs(G["carpeta"], exist_ok=True)

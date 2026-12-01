@@ -55,6 +55,8 @@ dict(
     h1="Seguro de Estados Unidos o Canadá para cirugía en Puerto Vallarta",
     lede="Trabajo con todas las aseguradoras nacionales e internacionales y me ajusto al tabulador de cada una. Lo que cambia de un paciente a otro es la póliza: qué cubre en el extranjero, si le paga directamente al hospital o le reembolsa a usted, y qué trámites pide. Esta página explica qué revisar, según el tipo de cobertura.",
     secciones=[
+        ("Aseguradoras con las que trabajo",
+         ["<!--ASEGURADORAS-->"]),
         ("Antes que nada: llame a su aseguradora",
          ["<p>La respuesta que importa está en su póliza, no en una regla general. Antes de programar, hágale estas preguntas a su aseguradora:</p>",
           "<ul><li>¿Mi plan cubre cirugía en México, y es sólo para urgencias o también para cirugía programada?</li><li>¿Ustedes le pagan directamente al hospital, o pago yo y me reembolsan?</li><li>¿Necesitan autorización previa, y qué documentos necesitan del cirujano?</li><li>¿Hay deducible, coaseguro o un límite para la atención en el extranjero?</li></ul>"]),
@@ -166,7 +168,7 @@ dict(
          ["<ul><li>Vesícula (laparoscopia): honorarios desde $30,000 MXN.</li><li>Hernia inguinal: honorarios desde $28,000 MXN.</li><li>Hernia umbilical: honorarios desde $25,000 MXN.</li><li>Quistes y lipomas en consultorio: desde $5,000 MXN, previa valoración.</li></ul>",
           "<p>Los honorarios incluyen al equipo quirúrgico y las revisiones, también las de videollamada. No incluye: hospital, malla en hernias ni la valoración de $800 MXN. Vigencia: 31 de marzo de 2027. Más en <a href=\"/costo-de-cirugia/\">costo de cirugía</a>.</p>"]),
         ("Seguros",
-         ["<p>Trabajo con todas las aseguradoras nacionales e internacionales y me ajusto al tabulador de cada una. Los seguros de viaje y los planes provinciales de Canadá por lo general no cubren cirugía programada en el extranjero; revise su póliza antes. Más en <a href=\"/cirugia-con-seguro-extranjero/\">cirugía con seguro extranjero</a>.</p>"]),
+         ["<p>Trabajo con todas las aseguradoras nacionales e internacionales y me ajusto al tabulador de cada una. Los seguros de viaje y los planes provinciales de Canadá por lo general no cubren cirugía programada en el extranjero; revise su póliza antes. Más en <a href=\"/cirugia-con-seguro-extranjero/\">cirugía con seguro extranjero</a>.</p>", "<!--ASEGURADORAS-->"]),
         ("Qué cabe en este plan",
          ["<p>Lo habitual: piedras en la vesícula, hernias inguinales y umbilicales, y quistes o lipomas. Otras cirugías, como tiroides o antirreflujo, necesitan más seguimiento y se valoran caso por caso en la consulta.</p>",
           "<p>Lo que pasa cada día está explicado paso a paso: <a href=\"/cirugia-de-vesicula/paso-a-paso/\">vesícula</a>, <a href=\"/cirugia-de-hernia/paso-a-paso/\">hernia</a>, <a href=\"/cirugia-de-quistes-y-lipomas/paso-a-paso/\">quistes y lipomas</a>.</p>"]),

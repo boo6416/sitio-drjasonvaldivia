@@ -58,6 +58,8 @@ dict(
     h1="Using US or Canadian insurance for surgery in Puerto Vallarta",
     lede="I work with all national and international insurers and adjust to each one's fee schedule. What changes from one patient to another is the policy: what it covers abroad, whether it pays the hospital directly or reimburses you, and what paperwork it asks for. This page explains what to check, by type of coverage.",
     secciones=[
+        ("Insurers I work with",
+         ["<!--ASEGURADORAS-->"]),
         ("Before anything else: call your insurer",
          ["<p>The answer that matters is in your policy, not in a general rule. Before scheduling, ask your insurer these questions:</p>",
           "<ul><li>Does my plan cover surgery in Mexico, and is it only for emergencies or also for scheduled surgery?</li><li>Do you pay the hospital directly, or do I pay and you reimburse me?</li><li>Do you need pre-authorization, and what documents do you need from the surgeon?</li><li>Is there a deductible, a copay or a limit for care abroad?</li></ul>"]),
@@ -169,7 +171,7 @@ dict(
          ["<ul><li>Gallbladder (laparoscopic): fees from $30,000 MXN (about USD 1,700).</li><li>Inguinal hernia: fees from $28,000 MXN (about USD 1,600).</li><li>Umbilical hernia: fees from $25,000 MXN (about USD 1,400).</li><li>Cysts and lipomas in the office: from $5,000 MXN (about USD 280), after assessment.</li></ul>",
           "<p>Fees include the surgical team and the follow-up visits, including the video calls. Not included: the hospital, the mesh for hernias and the $800 MXN consultation. Prices valid until March 31, 2027. More on the <a href=\"/surgery-cost-puerto-vallarta/\">surgery cost page</a>.</p>"]),
         ("Insurance",
-         ["<p>I work with all national and international insurers and adjust to each one's fee schedule. Provincial plans and travel insurance usually do not cover scheduled surgery abroad, so check your policy first. More in <a href=\"/surgery-with-us-canadian-insurance-puerto-vallarta/\">Using US or Canadian insurance for surgery in Puerto Vallarta</a>.</p>"]),
+         ["<p>I work with all national and international insurers and adjust to each one's fee schedule. Provincial plans and travel insurance usually do not cover scheduled surgery abroad, so check your policy first. More in <a href=\"/surgery-with-us-canadian-insurance-puerto-vallarta/\">Using US or Canadian insurance for surgery in Puerto Vallarta</a>.</p>", "<!--ASEGURADORAS-->"]),
         ("What fits this plan",
          ["<p>Gallstones, inguinal and umbilical hernias, and cysts or lipomas are the usual ones. Other procedures, such as thyroid or reflux surgery, need more follow-up and are assessed case by case at the consultation.</p>",
           "<p>What happens each day is described step by step: <a href=\"/gallbladder-surgery/step-by-step/\">gallbladder</a>, <a href=\"/hernia-surgery-puerto-vallarta/step-by-step/\">hernia</a>, <a href=\"/cyst-lipoma-removal-puerto-vallarta/step-by-step/\">cysts and lipomas</a>.</p>"]),
