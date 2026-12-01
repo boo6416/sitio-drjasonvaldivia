@@ -4,9 +4,11 @@
 En el contenido se escribe el marcador <!--ASEGURADORAS--> y guias.py lo cambia por la rejilla.
 En inglés van primero las de EE. UU./Canadá y las de asistencia en viaje; en español, las mexicanas.
 """
-MX = [("gnp", "GNP Seguros"), ("axa", "AXA"), ("metlife", "MetLife"), ("seguros-monterrey", "Seguros Monterrey New York Life"),
-      ("mapfre", "Mapfre"), ("bupa", "Bupa"), ("inbursa", "Inbursa Seguros"), ("seguros-bx", "Seguros BX+"),
-      ("seguros-atlas", "Seguros Atlas"), ("allianz", "Allianz"), ("aig", "AIG"), ("chubb", "Chubb")]
+MX = [("gnp", "GNP Seguros"), ("axa", "AXA"), ("seguros-monterrey", "Seguros Monterrey New York Life"), ("metlife", "MetLife"),
+      ("banorte", "Seguros Banorte"), ("bbva", "BBVA Seguros"), ("bupa", "Bupa"), ("allianz", "Allianz"),
+      ("inbursa", "Inbursa Seguros"), ("mapfre", "Mapfre"), ("sura", "Seguros SURA"), ("zurich", "Zurich"),
+      ("hdi", "HDI Seguros"), ("seguros-atlas", "Seguros Atlas"), ("seguros-bx", "Seguros BX+"), ("chubb", "Chubb"),
+      ("aig", "AIG"), ("afirme", "Seguros Afirme")]
 INTL = [("bluecross-blueshield", "Blue Cross Blue Shield"), ("geoblue", "GeoBlue"), ("canada-life", "Canada Life"),
         ("tugo", "TuGo"), ("global-excel", "Global Excel"), ("can-assistance", "CanAssistance"),
         ("world-travel-protection", "World Travel Protection"), ("md-abroad", "MD Abroad"), ("tourmed", "TourMed"),
