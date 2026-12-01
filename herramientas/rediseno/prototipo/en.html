@@ -68,7 +68,7 @@ p{margin:0}
 .hero h1{font-size:clamp(2.4rem,5.4vw,4.4rem);margin:0 0 14px;letter-spacing:-.01em}
 .hero .lema{font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,2.2vw,1.6rem);color:var(--celeste);margin-bottom:20px;max-width:24em}
 .hero .lista{font-size:1.08rem;color:rgba(253,240,234,.8);max-width:36em}
-.hero .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero h1{font-size:clamp(2.1rem,4.4vw,3.5rem)}.tel-link{display:block;margin-top:14px;font-size:.92rem;color:rgba(253,240,234,.72);text-decoration:none}.tel-link b{color:var(--durazno);font-weight:600}.tel-link:hover b{text-decoration:underline}.precios-hero{list-style:none;margin:22px 0 8px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px}.precios-hero li{background:rgba(253,240,234,.07);border:1px solid rgba(253,240,234,.16);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column}.precios-hero li span{font-size:.86rem;color:rgba(253,240,234,.72)}.precios-hero li b{font-family:var(--serif);font-size:1.3rem;color:#fff;font-weight:600}.precios-hero li small{font-size:.78rem;color:rgba(253,240,234,.6)}.nota-precio{font-size:.86rem;color:rgba(253,240,234,.66);max-width:560px;margin-bottom:18px}.paso{font-size:1.06rem;color:rgba(253,240,234,.88);max-width:34em}.precios-hero li b small{display:block!important;font-weight:400;opacity:.75;font-size:.8rem}.quien{display:flex;align-items:center;gap:12px;margin-bottom:12px}.quien img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 28%;border:2px solid rgba(253,240,234,.45);flex:none}.quien .kicker{margin:0}@media (min-width:861px){.quien img{display:none}}.hero .acciones{margin-top:22px}.donde{display:block;margin-top:14px;font-size:.92rem;color:rgba(253,240,234,.78);text-decoration:none}.donde b{color:var(--durazno);font-weight:600}.donde:hover b{text-decoration:underline}@media (max-width:480px){.precios-hero li b{font-size:1rem}}.precios-hero{gap:8px;margin:20px 0 6px}.precios-hero li{flex-direction:row;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 14px;border-radius:12px}.precios-hero li span{font-size:.95rem;color:rgba(253,240,234,.85)}.precios-hero li b{font-family:var(--sans);font-size:1.02rem;font-weight:600;white-space:nowrap}.precios-hero li small{display:none}.precios-t{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--celeste);margin-top:22px}.nota-precio{font-size:1rem;color:rgba(253,240,234,.86);margin:6px 0 16px}.nota-precio b{color:#fff;font-weight:600}.donde{font-size:1rem}.tel-link{font-size:.95rem}.estrellas a{color:inherit}.mini-cara{display:none;width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid rgba(253,240,234,.4)}@media (max-width:860px){.mini-cara{display:block}.precios-hero li{flex-direction:column;align-items:flex-start;gap:0;padding:7px 12px}.precios-hero li span{font-size:.85rem}}.hero .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .estrellas{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:.92rem;color:rgba(253,240,234,.75)}
 .estrellas{flex-wrap:wrap;gap:6px 8px}.estrellas span{color:#f5c451;letter-spacing:2px;font-size:1.05rem}.estrellas i{font-style:normal;opacity:.5}
 .retrato{position:relative;justify-self:center;width:100%;max-width:400px}
@@ -249,18 +249,27 @@ section[id]{scroll-margin-top:66px}
     <img class="marca-agua" src="img/logo-crema.webp" alt="">
     <div class="wrap grid">
       <div>
-        <h1 class="rv">General Surgeon in Puerto Vallarta</h1>
-        <p class="lema rv d1">Published prices, in writing before surgery. The same surgeon before, during and after.</p>
-        <p class="lista rv d2">Gallbladder, hernia, cysts and lipomas; also thyroid, appendix, acid reflux and emergencies. Care in English and Spanish, and I work with all Mexican and international insurers.</p>
+        <div class="quien rv"><img src="img/dr-office-portrait.webp" alt="Dr. Jason Valdivia"><div class="kicker">General Surgeon · Puerto Vallarta · Care in English</div></div>
+        <h1 class="rv">Gallbladder, hernia, cyst and lipoma surgery in Puerto Vallarta</h1>
+        <div class="precios-t rv d1">Surgeon's fees · MXN (about USD)</div>
+        <ul class="precios-hero rv d1">
+          <li><span>Gallbladder</span><b>from $30,000 <small>about USD 1,700</small></b></li>
+          <li><span>Inguinal hernia</span><b>from $28,000 <small>about USD 1,600</small></b></li>
+          <li><span>Umbilical hernia</span><b>from $25,000 <small>about USD 1,400</small></b></li>
+          <li><span>Cysts and lipomas</span><b>from $5,000 <small>about USD 280</small></b></li>
+        </ul>
+        <p class="nota-precio rv d1"><b>Hospital and other supplies are not included.</b> You get the full estimate for your case in writing. USD amounts are approximate.</p>
+        <p class="paso rv d2">At the consultation ($800 MXN) I tell you whether you need surgery and what it would cost. Follow-up is in person in Vallarta, then by video call once you're home.</p>
         <div class="acciones rv d3">
-          <a class="btn btn-wa" href="https://wa.me/523313470335?text=Hi%2C%20I%27d%20like%20to%20book%20a%20consultation" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Book on WhatsApp</a>
-          <a class="btn btn-line" href="tel:+523339718620">Call · +52 33 3971 8620</a>
+          <a class="btn btn-wa" href="https://wa.me/523313470335?text=Hi%2C%20I%27d%20like%20to%20book%20a%20consultation" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Book a consultation on WhatsApp</a>
         </div>
-        <div class="estrellas rv d3">Consultation $800 MXN <i>·</i> <span>★★★★★</span> 5.0 on Google (84 reviews) <i>·</i> 1,000+ surgeries</div>
+        <a class="donde rv d3" href="https://maps.app.goo.gl/MnbK3xqooJie5NaSA" target="_blank" rel="noopener">Office: <b>Healthcare by the Sea, Jardines de Las Gaviotas</b> · Directions →</a>
+        <a class="tel-link rv d3" href="tel:+523339718620">or call <b>+52 33 3971 8620</b></a>
+        <div class="estrellas rv d3"><span>★★★★★</span> <a href="https://maps.app.goo.gl/MnbK3xqooJie5NaSA" target="_blank" rel="noopener">5.0 on Google (84 reviews)</a> <i>·</i> 1,000+ surgeries</div>
+        <div class="estrellas rv d3" style="margin-top:6px">Certified by the Mexican Board of General Surgery <i>·</i> Specialty license 14384667</div>
       </div>
       <div class="retrato rv d2">
         <img src="img/dr-office-portrait.webp" alt="Dr. Jason Valdivia, general surgeon, in his office in Puerto Vallarta">
-        <div class="ficha"><b>More than 1,000</b> surgeries performed</div>
       </div>
     </div>
     <div class="bajar">Scroll ↓</div>
