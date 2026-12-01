@@ -45,7 +45,7 @@ dict(
          ("Will I be able to communicate in English?", "Yes. The consultation, the written estimate and the instructions can be in English."),
          ("Can I get my medical records in English?", "Yes. I can give you a written medical report in English for your doctor or your insurer at home."),
          ("How do I know what the total will be?", "The total depends on the procedure and the hospital. You receive my fees and the hospital's quote in writing before deciding.")],
-    relacionadas=["seguro", "vacaciones", "vesicula"],
+    relacionadas=["temporada", "seguro", "vacaciones", "vesicula"],
 ),
 
 # ───────────────────────────── SEGURO ─────────────────────────────
@@ -148,5 +148,36 @@ dict(
          ("Is laparoscopic surgery done in Mexico the same as at home?", "Laparoscopic cholecystectomy is the standard operation for gallstones in Mexico, as in the United States and Canada. What you should compare is the surgeon's training, the hospital and what the estimate includes."),
          ("Who takes care of me if I have a problem after I fly home?", "Before you leave you receive a written report for your doctor at home, and you can contact me by WhatsApp. For an emergency at home, go to your local emergency department.")],
     relacionadas=["guia", "seguro", "vacaciones"],
+),
+
+# ───────────────────────────── TEMPORADA (snowbirds) ─────────────────────────────
+dict(
+    clave="temporada",
+    carpeta="winter-surgery-plan-puerto-vallarta",
+    par="/cirugia-en-su-temporada-en-vallarta/",
+    title="Surgery during your winter in Puerto Vallarta: a plan for snowbirds | Dr. Valdivia",
+    desc="Spending the winter in Vallarta? Consultation, written estimate, surgery and follow-up while you are here, then video-call follow-up after you go home.",
+    h1="Surgery during your winter in Puerto Vallarta",
+    lede="If you spend the winter in Vallarta and a gallbladder problem, a hernia or a lump has been waiting for a date back home, you can take care of it while you are here: consultation, written estimate, surgery and follow-up visits, and after you go home, follow-up by video call.",
+    secciones=[
+        ("The plan, in four steps",
+         ["<ol><li><b>Consultation, in English.</b> I review your symptoms and any studies you bring from home, examine you and tell you whether surgery is needed. Cost: $800 MXN.</li><li><b>Written estimate and a proposed date.</b> At that same visit you receive my fees in writing and we propose a surgery date that fits your stay. The hospital quotes its part separately.</li><li><b>Surgery.</b> Most of these procedures are laparoscopic or done in the office, and most people go home the same day.</li><li><b>Follow-up.</b> Visits in person while you are in Vallarta and, once you are home, follow-up by video call, with a written report in English for your doctor.</li></ol>"]),
+        ("Plan around your return date",
+         ["<p>Tell me your departure date when you first write. Scheduling earlier in the season leaves room for recovery and the follow-up visit before you leave. Do not book your flight for the days right after surgery: when you can fly depends on the procedure and on how you recover, and we set it at the follow-up visit.</p>",
+          "<p>You can send your studies by WhatsApp before you arrive, so the consultation is used to decide, not to start from zero.</p>"]),
+        ("What it costs",
+         ["<ul><li>Gallbladder (laparoscopic): fees from $30,000 MXN (about USD 1,700).</li><li>Inguinal hernia: fees from $28,000 MXN (about USD 1,600).</li><li>Umbilical hernia: fees from $25,000 MXN (about USD 1,400).</li><li>Cysts and lipomas in the office: from $5,000 MXN (about USD 280), after assessment.</li></ul>",
+          "<p>Fees include the surgical team and the follow-up visits, including the video calls. Not included: the hospital, the mesh for hernias and the $800 MXN consultation. Prices valid until March 31, 2027. More on the <a href=\"/surgery-cost-puerto-vallarta/\">surgery cost page</a>.</p>"]),
+        ("Insurance",
+         ["<p>I work with all national and international insurers and adjust to each one's fee schedule. Provincial plans and travel insurance usually do not cover scheduled surgery abroad, so check your policy first. More in <a href=\"/surgery-with-us-canadian-insurance-puerto-vallarta/\">Using US or Canadian insurance for surgery in Puerto Vallarta</a>.</p>"]),
+        ("What fits this plan",
+         ["<p>Gallstones, inguinal and umbilical hernias, and cysts or lipomas are the usual ones. Other procedures, such as thyroid or reflux surgery, need more follow-up and are assessed case by case at the consultation.</p>",
+          "<p>What happens each day is described step by step: <a href=\"/gallbladder-surgery/step-by-step/\">gallbladder</a>, <a href=\"/hernia-surgery-puerto-vallarta/step-by-step/\">hernia</a>, <a href=\"/cyst-lipoma-removal-puerto-vallarta/step-by-step/\">cysts and lipomas</a>.</p>"]),
+    ],
+    faq=[("Can follow-up be done by video call after I go home?", "Yes. After the in-person follow-up in Vallarta, the next follow-up can be by video call. You also leave with a written report in English for your doctor at home."),
+         ("Can I book before I arrive in Vallarta?", "Yes. Write by WhatsApp with your arrival and departure dates and, if you have them, your studies. We set the consultation for your first days here."),
+         ("What if the pathology result is ready after I leave?", "I send it to you in writing, and we review it on the video call."),
+         ("How long should I stay after surgery?", "It depends on the procedure and on how you recover. We plan it at the consultation, with your return date in mind.")],
+    relacionadas=["guia", "seguro", "vesicula"],
 ),
 ]

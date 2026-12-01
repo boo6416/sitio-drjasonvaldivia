@@ -42,7 +42,7 @@ dict(
          ("¿Me podré comunicar si no hablo bien español?", "Sí. La consulta, el presupuesto por escrito y las indicaciones pueden ser en español o en inglés."),
          ("¿Puedo recibir mi expediente en inglés?", "Sí. Puedo darle un informe médico por escrito en inglés para su médico o su aseguradora en su país."),
          ("¿Cómo sé cuál será el total?", "El total depende del procedimiento y del hospital. Usted recibe mis honorarios y la cotización del hospital por escrito antes de decidir.")],
-    relacionadas=["seguro", "vacaciones", "vesicula"],
+    relacionadas=["temporada", "seguro", "vacaciones", "vesicula"],
 ),
 
 # ───────────────────────────── SEGURO ─────────────────────────────
@@ -145,5 +145,36 @@ dict(
          ("¿La cirugía laparoscópica en México es igual que en mi país?", "La colecistectomía laparoscópica es la operación estándar para los cálculos en la vesícula en México, igual que en Estados Unidos y Canadá. Lo que conviene comparar es la formación del cirujano, el hospital y lo que incluye el presupuesto."),
          ("¿Quién me atiende si tengo un problema después de regresar a mi país?", "Antes de irse recibe un informe por escrito para su médico en su país, y puede contactarme por WhatsApp. Ante una urgencia allá, acuda al servicio de urgencias de su localidad.")],
     relacionadas=["guia", "seguro", "vacaciones"],
+),
+
+# ───────────────────────────── TEMPORADA ─────────────────────────────
+dict(
+    clave="temporada",
+    carpeta="cirugia-en-su-temporada-en-vallarta",
+    par="/winter-surgery-plan-puerto-vallarta/",
+    title="Cirugía durante su temporada en Puerto Vallarta | Dr. Jason Valdivia",
+    desc="¿Pasa el invierno en Vallarta? Valoración, presupuesto por escrito, cirugía y revisiones mientras está aquí, y seguimiento por videollamada cuando regrese a casa.",
+    h1="Cirugía durante su temporada en Puerto Vallarta",
+    lede="Si pasa el invierno en Vallarta y tiene pendiente la vesícula, una hernia o un bulto en la piel, puede resolverlo mientras está aquí: valoración, presupuesto por escrito, cirugía y revisiones, y cuando regrese a casa, seguimiento por videollamada.",
+    secciones=[
+        ("El plan, en cuatro pasos",
+         ["<ol><li><b>Valoración.</b> Reviso sus síntomas y los estudios que traiga, lo exploro y le digo si necesita cirugía. Costo: $800 MXN.</li><li><b>Presupuesto por escrito y fecha propuesta.</b> En esa misma consulta recibe mis honorarios por escrito y le propongo una fecha que quepa en su estancia. El hospital cotiza su parte por separado.</li><li><b>Cirugía.</b> La mayoría de estos procedimientos son por laparoscopia o en consultorio, y casi todos se van a casa el mismo día.</li><li><b>Seguimiento.</b> Revisiones en persona mientras está en Vallarta y, ya en casa, seguimiento por videollamada, con un informe por escrito para su médico.</li></ol>"]),
+        ("Planee con su fecha de regreso",
+         ["<p>Dígame su fecha de regreso desde el primer mensaje. Operarse al inicio de la temporada deja tiempo para recuperarse y para la revisión antes de irse. No compre el vuelo para los días justo después de la cirugía: cuándo puede viajar depende del procedimiento y de cómo se recupere, y lo definimos en la revisión.</p>",
+          "<p>Puede mandarme sus estudios por WhatsApp antes de llegar, para que la consulta sirva para decidir y no para empezar de cero.</p>"]),
+        ("Cuánto cuesta",
+         ["<ul><li>Vesícula (laparoscopia): honorarios desde $30,000 MXN.</li><li>Hernia inguinal: honorarios desde $28,000 MXN.</li><li>Hernia umbilical: honorarios desde $25,000 MXN.</li><li>Quistes y lipomas en consultorio: desde $5,000 MXN, previa valoración.</li></ul>",
+          "<p>Los honorarios incluyen al equipo quirúrgico y las revisiones, también las de videollamada. No incluye: hospital, malla en hernias ni la valoración de $800 MXN. Vigencia: 31 de marzo de 2027. Más en <a href=\"/costo-de-cirugia/\">costo de cirugía</a>.</p>"]),
+        ("Seguros",
+         ["<p>Trabajo con todas las aseguradoras nacionales e internacionales y me ajusto al tabulador de cada una. Los seguros de viaje y los planes provinciales de Canadá por lo general no cubren cirugía programada en el extranjero; revise su póliza antes. Más en <a href=\"/cirugia-con-seguro-extranjero/\">cirugía con seguro extranjero</a>.</p>"]),
+        ("Qué cabe en este plan",
+         ["<p>Lo habitual: piedras en la vesícula, hernias inguinales y umbilicales, y quistes o lipomas. Otras cirugías, como tiroides o antirreflujo, necesitan más seguimiento y se valoran caso por caso en la consulta.</p>",
+          "<p>Lo que pasa cada día está explicado paso a paso: <a href=\"/cirugia-de-vesicula/paso-a-paso/\">vesícula</a>, <a href=\"/cirugia-de-hernia/paso-a-paso/\">hernia</a>, <a href=\"/cirugia-de-quistes-y-lipomas/paso-a-paso/\">quistes y lipomas</a>.</p>"]),
+    ],
+    faq=[("¿El seguimiento puede ser por videollamada cuando regrese a casa?", "Sí. Después de la revisión en persona en Vallarta, la siguiente puede ser por videollamada. Además se lleva un informe por escrito para su médico."),
+         ("¿Puedo agendar antes de llegar a Vallarta?", "Sí. Escríbame por WhatsApp con sus fechas de llegada y de regreso y, si los tiene, sus estudios. Agendamos la valoración para sus primeros días aquí."),
+         ("¿Qué pasa si el resultado de patología sale cuando ya me fui?", "Se lo mando por escrito y lo revisamos en la videollamada."),
+         ("¿Cuánto tiempo debo quedarme después de la cirugía?", "Depende del procedimiento y de cómo se recupere. Lo planeamos en la valoración, con su fecha de regreso en mente.")],
+    relacionadas=["guia", "seguro", "vesicula"],
 ),
 ]
