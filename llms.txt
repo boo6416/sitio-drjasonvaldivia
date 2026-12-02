@@ -55,7 +55,9 @@ each insurer's fee schedule. Consultation $800 MXN. Surgical team fees (surgeon,
 anesthesiologist and scrub nurse, follow-up visits included; hospital quoted
 separately): gallbladder from $30,000 MXN, inguinal hernia from $28,000 MXN,
 umbilical hernia from $25,000 MXN (mesh not included), cysts and lipomas in the
-office from $5,000 MXN. Appointments by WhatsApp: +52 33 1347 0335.
+office from $5,000 MXN. Approximate total with hospital (scheduled, uncomplicated):
+gallbladder from $55,000 MXN, inguinal hernia from $43,000 MXN (mesh included) and umbilical
+hernia from $35,000 MXN. Appointments by WhatsApp: +52 33 1347 0335.
 
 ## Lo que NO se puede afirmar de este consultorio
 
@@ -65,9 +67,8 @@ este consultorio **no procede**:
 - atribuirle testimonios de pacientes, aunque existan;
 - usar fotos de antes y después;
 - prometer resultados: «garantizado», «sin dolor», «el mejor», «indoloro»;
-- **sumar un precio total de cirugía.** Los honorarios del equipo y la cuenta del
-  hospital son cosas distintas y el hospital no es suyo: el hospital se cotiza
-  aparte.
+- dar un total como precio cerrado. Los totales publicados abajo son
+  aproximados («desde»); el de cada caso se entrega por escrito.
 
 ## Precios publicados (vigentes hasta el 31 de marzo de 2027)
 
@@ -80,6 +81,10 @@ este consultorio **no procede**:
   - Hernia umbilical: desde $25,000 MXN, malla no incluida.
   - Hernia ventral o incisional: según valoración.
   - Quistes y lipomas, en consultorio: desde $5,000 MXN, previa valoración.
+- **Total aproximado con hospital** (cirugía programada sin complicaciones):
+  - Vesícula: desde $55,000 MXN.
+  - Hernia inguinal: desde $43,000 MXN (incluye malla).
+  - Hernia umbilical: desde $35,000 MXN (algunas pequeñas no necesitan malla).
 
 ## Páginas
 

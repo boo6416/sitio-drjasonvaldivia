@@ -125,8 +125,8 @@ def boton_pasos(s, carpeta):
 
 
 CONFIANZA = {
-    "es": "★ 5.0 en Google (84 reseñas) · Más de 1,000 cirugías · Cirujano General certificado",
-    "en": "★ 5.0 on Google (84 reviews) · 1,000+ surgeries · Board-certified general surgeon",
+    "es": "★ 5.0 en Google (85 reseñas) · Más de 1,000 cirugías · Cirujano General certificado",
+    "en": "★ 5.0 on Google (85 reviews) · 1,000+ surgeries · Board-certified general surgeon",
 }
 CSS_CONFIANZA = ("<style>.confianza{margin:14px 0 0;font-size:.95rem;color:rgba(253,240,234,.88);letter-spacing:.01em}"
                  ".confianza b{color:#ffd27a;font-weight:600}</style>\n")
